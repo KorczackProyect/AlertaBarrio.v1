@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" style="@style/PanelPaso">
+    <LinearLayout style="@style/PanelPaso" android:background="@drawable/panel_fondo" android:padding="18dp">
+        <TextView style="@style/EtiquetaCampo" android:text="@string/etiqueta_folio" />
+        <TextView android:id="@+id/recibido_folio" style="@style/ResumenValor" android:fontFamily="monospace" android:text="@string/sin_valor" android:textColor="@color/marca" android:textSize="23sp" />
+        <Button android:id="@+id/copiar_folio_recibido" style="@style/BotonSecundario" android:layout_marginBottom="20dp" android:text="@string/copiar_folio" />
+        <TextView style="@style/EtiquetaCampo" android:text="@string/etiqueta_fecha" />
+        <TextView android:id="@+id/recibido_fecha" style="@style/ResumenValor" android:text="@string/sin_valor" />
+        <TextView style="@style/EtiquetaCampo" android:text="@string/etiqueta_estado" />
+        <TextView android:id="@+id/recibido_estado" style="@style/TextoBase" android:fontFamily="sans-serif-medium" android:text="@string/recibido_estado_inicial" />
+    </LinearLayout>
+    <TextView android:id="@+id/recibido_mensaje" style="@style/TextoAyuda" android:layout_marginTop="24dp" android:background="@drawable/aviso_fondo" android:padding="14dp" android:text="@string/recibido_aviso_inicial" />
+</LinearLayout>

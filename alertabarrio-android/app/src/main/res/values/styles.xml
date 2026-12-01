@@ -1,0 +1,80 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <style name="AppTheme" parent="@android:style/Theme.Material.Light.NoActionBar">
+        <item name="android:fontFamily">sans</item>
+        <item name="android:colorAccent">@color/marca</item>
+        <item name="android:windowBackground">@color/fondo</item>
+        <item name="android:colorBackground">@color/fondo</item>
+        <item name="android:textColorPrimary">@color/texto</item>
+        <item name="android:textColorSecondary">@color/secundario</item>
+        <item name="android:statusBarColor">@color/fondo</item>
+        <item name="android:navigationBarColor">@color/fondo</item>
+        <item name="android:windowLightStatusBar">true</item>
+        <item name="android:windowLightNavigationBar">true</item>
+        <item name="android:windowActionModeOverlay">true</item>
+        <item name="android:forceDarkAllowed">false</item>
+    </style>
+    <style name="TextoBase">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:textColor">@color/texto</item>
+        <item name="android:textSize">16sp</item>
+        <item name="android:lineSpacingExtra">3dp</item>
+    </style>
+    <style name="TextoAyuda" parent="TextoBase">
+        <item name="android:textColor">@color/secundario</item>
+        <item name="android:textSize">14sp</item>
+    </style>
+    <style name="EtiquetaCampo" parent="TextoBase">
+        <item name="android:fontFamily">sans-serif-medium</item>
+        <item name="android:textSize">14sp</item>
+        <item name="android:layout_marginBottom">8dp</item>
+    </style>
+    <style name="CampoTexto">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:background">@drawable/campo_fondo</item>
+        <item name="android:padding">16dp</item>
+        <item name="android:textColor">@color/texto</item>
+        <item name="android:textColorHint">@color/secundario</item>
+        <item name="android:textSize">16sp</item>
+        <item name="android:gravity">top|start</item>
+        <item name="android:saveEnabled">false</item>
+        <item name="android:importantForAutofill">no</item>
+        <item name="android:imeOptions">flagNoPersonalizedLearning|actionDone</item>
+    </style>
+    <style name="BotonBase">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:minHeight">52dp</item>
+        <item name="android:minWidth">0dp</item>
+        <item name="android:paddingLeft">16dp</item>
+        <item name="android:paddingRight">16dp</item>
+        <item name="android:paddingTop">12dp</item>
+        <item name="android:paddingBottom">12dp</item>
+        <item name="android:textAllCaps">false</item>
+        <item name="android:fontFamily">sans-serif-medium</item>
+        <item name="android:textSize">16sp</item>
+    </style>
+    <style name="BotonPrincipal" parent="BotonBase">
+        <item name="android:background">@drawable/boton_principal</item>
+        <item name="android:textColor">@color/sobre_marca</item>
+    </style>
+    <style name="BotonSecundario" parent="BotonBase">
+        <item name="android:background">@drawable/tipo_selector</item>
+        <item name="android:textColor">@color/tipo_texto</item>
+    </style>
+    <style name="BotonTipo" parent="BotonSecundario">
+        <item name="android:minHeight">66dp</item>
+        <item name="android:layout_marginBottom">10dp</item>
+        <item name="android:gravity">center_vertical|start</item>
+    </style>
+    <style name="PanelPaso">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:orientation">vertical</item>
+    </style>
+    <style name="ResumenValor" parent="TextoBase">
+        <item name="android:layout_marginBottom">20dp</item>
+    </style>
+</resources>

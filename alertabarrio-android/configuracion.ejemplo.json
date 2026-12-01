@@ -1,0 +1,4 @@
+{
+  "ApiBaseUrl": "https://servidor.example/api",
+  "uso": "Pasa esta dirección al parámetro -ApiBaseUrl de compilar.ps1. Este ejemplo no se carga automáticamente. Sin el parámetro, el APK funciona como demostración."
+}

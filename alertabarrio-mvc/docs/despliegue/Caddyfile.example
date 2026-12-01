@@ -1,0 +1,15 @@
+# Ejemplo de alojamiento: sustituir el dominio por uno institucional bajo control
+# del operador. No ejecutar con example.com ni cambiar certificados del equipo.
+alertabarrio.example.com {
+    encode zstd gzip
+    header {
+        -Server
+    }
+    reverse_proxy 127.0.0.1:3000 {
+        # El único salto confiado por Node será Caddy en loopback.
+        # Sobrescribir estos valores evita aceptar cabeceras aportadas por clientes.
+        header_up X-Forwarded-For {remote_host}
+        header_up X-Forwarded-Proto {scheme}
+        header_up X-Forwarded-Host {host}
+    }
+}

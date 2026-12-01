@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" style="@style/PanelPaso">
+    <TextView style="@style/TextoAyuda" android:layout_marginBottom="18dp" android:text="@string/ayuda_lugar_incidente" />
+    <TextView style="@style/EtiquetaCampo" android:labelFor="@+id/direccion" android:text="@string/etiqueta_direccion" />
+    <EditText
+        android:id="@id/direccion"
+        style="@style/CampoTexto"
+        android:hint="@string/hint_direccion"
+        android:inputType="textMultiLine|textPostalAddress|textCapWords|textNoSuggestions"
+        android:maxLength="300"
+        android:minLines="3" />
+    <TextView style="@style/TextoAyuda" android:layout_marginTop="12dp" android:text="@string/ayuda_direccion" />
+    <TextView style="@style/EtiquetaCampo" android:layout_marginTop="24dp" android:text="@string/etiqueta_ubicacion_gps" />
+    <Button
+        android:id="@+id/obtener_ubicacion"
+        style="@style/BotonSecundario"
+        android:text="@string/usar_ubicacion" />
+    <TextView
+        android:id="@+id/estado_ubicacion"
+        style="@style/TextoAyuda"
+        android:layout_marginTop="12dp"
+        android:accessibilityLiveRegion="polite"
+        android:background="@drawable/aviso_fondo"
+        android:padding="14dp"
+        android:text="@string/ubicacion_sin_gps" />
+    <Button
+        android:id="@+id/quitar_ubicacion"
+        style="@style/BotonSecundario"
+        android:layout_marginTop="12dp"
+        android:text="@string/quitar_ubicacion"
+        android:visibility="gone" />
+    <TextView style="@style/TextoAyuda" android:layout_marginTop="12dp" android:text="@string/alcance_ubicacion" />
+</LinearLayout>

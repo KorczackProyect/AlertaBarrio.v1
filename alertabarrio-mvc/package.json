@@ -1,0 +1,24 @@
+{
+  "name": "alertabarrio-mvc",
+  "version": "0.5.0",
+  "private": true,
+  "description": "Piloto local de Alerta Barrio para Yungay",
+  "engines": { "node": ">=22" },
+  "scripts": {
+    "start": "node --env-file-if-exists=.env server/index.js",
+    "db:configure": "node --env-file-if-exists=.env.admin server/configurar-db.js",
+    "db:migrate": "node --env-file-if-exists=.env.admin server/migrate.js",
+    "db:demo": "node --env-file-if-exists=.env.admin server/migrate.js --demo",
+    "db:users": "node --env-file-if-exists=.env.admin server/seed-users.js",
+    "mfa:key": "node server/configurar-mfa.js",
+    "backup:key": "node server/respaldo.js key",
+    "backup:create": "node --env-file-if-exists=.env.backup server/respaldo.js create",
+    "backup:restore": "node --env-file-if-exists=.env.restore server/respaldo.js restore",
+    "test": "node --test"
+  },
+  "dependencies": {
+    "express": "^5.1.0",
+    "ipaddr.js": "1.9.1",
+    "pg": "^8.16.0"
+  }
+}

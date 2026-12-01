@@ -1,0 +1,104 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/pantalla_scroll"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/fondo"
+    android:fillViewport="true">
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="20dp">
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:gravity="center_vertical"
+            android:orientation="horizontal">
+            <TextView
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:fontFamily="sans-serif-medium"
+                android:text="@string/app_name"
+                android:textColor="@color/marca"
+                android:textSize="24sp" />
+            <TextView
+                android:id="@+id/etiqueta_modo"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="8dp"
+                android:background="@drawable/aviso_fondo"
+                android:maxWidth="132dp"
+                android:padding="8dp"
+                android:text="@string/modo_prueba"
+                android:textColor="@color/marca"
+                android:textSize="12sp" />
+        </LinearLayout>
+        <TextView
+            style="@style/TextoAyuda"
+            android:layout_marginTop="20dp"
+            android:fontFamily="sans-serif-medium"
+            android:text="@string/reporte_anonimo"
+            android:textColor="@color/marca"
+            android:textSize="11sp" />
+        <TextView
+            android:id="@+id/progreso_pasos"
+            style="@style/TextoAyuda"
+            android:layout_marginTop="24dp"
+            android:accessibilityLiveRegion="polite"
+            android:text="@string/progreso_inicial" />
+        <TextView
+            android:id="@+id/titulo_paso"
+            style="@style/TextoBase"
+            android:layout_marginTop="6dp"
+            android:layout_marginBottom="20dp"
+            android:accessibilityHeading="true"
+            android:focusable="true"
+            android:focusableInTouchMode="true"
+            android:fontFamily="sans-serif-medium"
+            android:text="@string/titulo_inicial"
+            android:textSize="28sp" />
+        <FrameLayout
+            android:id="@+id/contenido_paso"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content" />
+        <TextView
+            android:id="@+id/aviso_error"
+            style="@style/TextoBase"
+            android:layout_marginTop="18dp"
+            android:accessibilityLiveRegion="polite"
+            android:background="@drawable/error_fondo"
+            android:padding="14dp"
+            android:textColor="@color/error"
+            android:visibility="gone" />
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="24dp"
+            android:orientation="horizontal"
+            android:gravity="center_vertical">
+            <Button
+                android:id="@+id/boton_volver"
+                style="@style/BotonSecundario"
+                android:layout_width="wrap_content"
+                android:layout_marginEnd="10dp"
+                android:text="@string/volver"
+                android:visibility="gone" />
+            <Button
+                android:id="@+id/boton_continuar"
+                style="@style/BotonPrincipal"
+                android:layout_width="0dp"
+                android:layout_weight="1"
+                android:text="@string/continuar" />
+        </LinearLayout>
+        <TextView
+            style="@style/TextoAyuda"
+            android:layout_marginTop="22dp"
+            android:layout_marginBottom="8dp"
+            android:background="@drawable/aviso_fondo"
+            android:padding="14dp"
+            android:text="@string/aviso_prueba"
+            android:textSize="12sp" />
+    </LinearLayout>
+</ScrollView>

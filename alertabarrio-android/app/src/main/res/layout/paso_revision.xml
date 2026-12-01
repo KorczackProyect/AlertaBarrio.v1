@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" style="@style/PanelPaso">
+    <TextView style="@style/TextoAyuda" android:layout_marginBottom="18dp" android:text="@string/revision_introduccion" />
+    <LinearLayout style="@style/PanelPaso" android:background="@drawable/panel_fondo" android:padding="18dp">
+        <TextView style="@style/EtiquetaCampo" android:text="@string/etiqueta_tipo" />
+        <TextView android:id="@+id/revision_tipo" style="@style/ResumenValor" android:fontFamily="sans-serif-medium" android:text="@string/sin_valor" android:textSize="18sp" />
+        <TextView style="@style/EtiquetaCampo" android:text="@string/etiqueta_lugar" />
+        <TextView android:id="@+id/revision_direccion" style="@style/ResumenValor" android:text="@string/sin_valor" />
+        <TextView style="@style/EtiquetaCampo" android:text="@string/etiqueta_ubicacion_gps" />
+        <TextView android:id="@+id/revision_ubicacion" style="@style/ResumenValor" android:text="@string/revision_sin_gps" />
+        <TextView style="@style/EtiquetaCampo" android:text="@string/etiqueta_detalle" />
+        <TextView android:id="@+id/revision_observacion" style="@style/ResumenValor" android:text="@string/sin_valor" />
+        <TextView style="@style/EtiquetaCampo" android:text="@string/etiqueta_adjuntos" />
+        <TextView android:id="@+id/revision_adjuntos" style="@style/ResumenValor" android:text="@string/sin_adjuntos" />
+        <TextView android:id="@+id/revision_privacidad" style="@style/TextoAyuda" android:text="@string/revision_anonima" />
+    </LinearLayout>
+    <LinearLayout android:id="@+id/recibo_parcial" style="@style/PanelPaso" android:layout_marginTop="16dp"
+        android:background="@drawable/aviso_fondo" android:padding="14dp" android:visibility="gone">
+        <TextView style="@style/EtiquetaCampo" android:accessibilityHeading="true" android:text="@string/reporte_recibido" />
+        <TextView android:id="@+id/folio_parcial" style="@style/TextoBase" android:text="@string/sin_valor" />
+        <TextView style="@style/TextoAyuda" android:layout_marginTop="6dp" android:text="@string/adjuntos_pendientes" />
+        <Button android:id="@+id/copiar_folio_parcial" style="@style/BotonSecundario" android:layout_marginTop="12dp" android:text="@string/copiar_folio" />
+    </LinearLayout>
+    <TextView android:id="@+id/estado_envio" style="@style/TextoBase" android:layout_marginTop="16dp"
+        android:accessibilityLiveRegion="polite" android:background="@drawable/aviso_fondo" android:padding="14dp" android:visibility="gone" />
+</LinearLayout>

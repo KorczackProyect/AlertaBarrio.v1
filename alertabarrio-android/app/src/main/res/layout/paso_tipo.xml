@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" style="@style/PanelPaso">
+    <TextView style="@style/TextoAyuda" android:layout_marginBottom="18dp" android:text="@string/ayuda_tipo" />
+    <Button android:id="@+id/tipo_robo" style="@style/BotonTipo" android:text="@string/tipo_robo" />
+    <Button android:id="@+id/tipo_asalto" style="@style/BotonTipo" android:text="@string/tipo_asalto" />
+    <Button android:id="@+id/tipo_sospechosa" style="@style/BotonTipo" android:text="@string/tipo_sospechosa" />
+    <Button android:id="@+id/tipo_vandalismo" style="@style/BotonTipo" android:text="@string/tipo_vandalismo" />
+    <Button android:id="@+id/tipo_vif" style="@style/BotonTipo" android:background="@drawable/vif_selector" android:textColor="@color/vif_texto" android:text="@string/tipo_vif" />
+    <TextView style="@style/TextoAyuda" android:layout_marginTop="8dp" android:text="@string/cuidado_personal" />
+</LinearLayout>

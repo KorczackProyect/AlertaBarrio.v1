@@ -1,0 +1,14 @@
+node_modules/
+.env
+.env.*
+!.env.example
+!.env.admin.example
+!.env.backup.example
+!.env.restore.example
+backups/
+*.abenc
+*.dump
+coverage/
+*.log
+# Reportes de ciberseguridad cumplimentados y evidencia: nunca publicar.
+/ciberseguridad-privado/

@@ -1,0 +1,24 @@
+# FRAGMENTO DE EJEMPLO PARA UNA INSTANCIA EXCLUSIVA DE ALERTA BARRIO.
+# No es un archivo completo ni una orden de reemplazo del pg_hba.conf existente.
+# Ajustar nombres de base/roles, conservar acceso de administración de emergencia
+# y revisar las reglas anteriores: PostgreSQL usa la primera coincidencia.
+#
+# Aplicación y administración en la misma máquina; PostgreSQL no expuesto a Internet.
+# Las conexiones loopback con estos roles requieren SCRAM.
+host    alertabarrio    alertabarrio_runtime    127.0.0.1/32    scram-sha-256
+host    alertabarrio    alertabarrio_owner      127.0.0.1/32    scram-sha-256
+host    alertabarrio    alertabarrio_backup     127.0.0.1/32    scram-sha-256
+host    alertabarrio    alertabarrio_runtime    ::1/128         scram-sha-256
+host    alertabarrio    alertabarrio_owner      ::1/128         scram-sha-256
+host    alertabarrio    alertabarrio_backup     ::1/128         scram-sha-256
+#
+# Rechazo de accesos a esta base desde otras redes (después de las reglas permitidas).
+host    alertabarrio    all           0.0.0.0/0      reject
+host    alertabarrio    all           ::/0           reject
+#
+# Configuración complementaria de postgresql.conf para esa misma máquina:
+# listen_addresses = 'localhost'
+# password_encryption = 'scram-sha-256'
+#
+# Si la base está en otra máquina, diseñar reglas hostssl por IP/subred privada
+# concreta y verificación de CA/nombre. No sustituir este ejemplo por 0.0.0.0/0 scram.

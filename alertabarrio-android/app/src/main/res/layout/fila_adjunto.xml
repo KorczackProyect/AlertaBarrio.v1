@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" style="@style/PanelPaso"
+    android:background="@drawable/panel_fondo" android:padding="12dp" android:layout_marginBottom="10dp">
+    <TextView android:id="@+id/nombre_adjunto" style="@style/TextoBase" android:fontFamily="sans-serif-medium"
+        android:breakStrategy="simple" android:text="@string/sin_valor" />
+    <TextView android:id="@+id/tamano_adjunto" style="@style/TextoAyuda" android:layout_marginBottom="8dp" android:text="@string/sin_valor" />
+    <Button android:id="@+id/quitar_adjunto" style="@style/BotonSecundario" android:text="@string/quitar_adjunto" />
+</LinearLayout>

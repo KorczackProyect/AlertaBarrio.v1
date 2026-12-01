@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="fondo">#F3F7F7</color>
+    <color name="panel">#FFFFFF</color>
+    <color name="texto">#18343D</color>
+    <color name="secundario">#526B73</color>
+    <color name="marca">#125C65</color>
+    <color name="marca_presionada">#0B454D</color>
+    <color name="sobre_marca">#FFFFFF</color>
+    <color name="suave">#E6F3F1</color>
+    <color name="borde">#D5E3E4</color>
+    <color name="error">#973342</color>
+    <color name="error_suave">#FFF0F2</color>
+    <color name="error_presionado">#752333</color>
+</resources>
