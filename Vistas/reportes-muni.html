@@ -5,87 +5,252 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Reportes municipales · AlertaBarrio</title>
   <link rel="stylesheet" href="css/estilos.css">
+  <link rel="stylesheet" href="css/municipal.css">
+  <script src="../app-config.js" defer></script>
+  <script src="js/cliente.js" defer></script>
   <script src="../Modelos/sesionModel.js" defer></script>
   <script src="../controlador/accesoController.js" defer></script>
   <script src="../Modelos/incidenciaModel.js" defer></script>
   <script src="../Modelos/reporteModel.js" defer></script>
+  <script src="../Modelos/informeModel.js" defer></script>
+  <script src="../Modelos/gestionPendienteModel.js" defer></script>
+  <script src="js/evidenciasVista.js" defer></script>
   <script src="js/vista.js" defer></script>
+  <script src="js/confirmarEdicion.js" defer></script>
+  <script src="js/avisosReportes.js" defer></script>
   <script src="../controlador/reportesController.js" defer></script>
+  <script src="../controlador/informesController.js" defer></script>
 </head>
 <body>
-  <nav class="navegacion-vistas" aria-label="Navegación principal">
-    <a class="boton" href="admin.html" data-roles="admin" hidden>Admin</a>
-    <a class="boton" href="usuario-muni.html" data-roles="admin muni" hidden>Centro de gestión</a>
-    <a class="boton" href="reportes-muni.html" data-roles="admin muni" hidden aria-current="page">Reportes</a>
-    <a class="boton" href="app-movil.html" data-roles="admin" hidden>App móvil · Reportar</a>
-    <a class="boton" href="app-movil.html" data-publico hidden>Reportar</a>
-    <a class="boton" href="login.html" data-publico hidden>Acceso municipal</a>
-    <span class="usuario-actual" data-con-sesion hidden><span data-usuario-sesion></span> · <span data-rol-sesion></span></span>
-    <button type="button" data-cerrar-sesion data-con-sesion hidden>Cerrar sesión</button>
-  </nav>
   <div class="aplicacion">
-    <header class="cabecera">
-      <div>
-        <div class="logo">alerta<span>barrio</span> ·</div>
-        <small>Información que se transforma en acción</small>
+    <header class="cabecera cabecera-app">
+      <div class="marca-aplicacion">
+        <a class="logo" href="index.html" aria-label="Alerta Barrio, inicio">alerta<span>barrio</span></a>
+        <span class="etiqueta" data-solo-demo>Prototipo</span>
+        <span class="etiqueta" data-solo-servidor>Prueba · Yungay</span>
       </div>
-      <div><span class="etiqueta">Prototipo</span> <span data-usuario-sesion></span> · Operadora · Seguridad municipal</div>
+      <button class="menu-alternar" type="button" data-alternar-menu aria-controls="menu-principal" aria-expanded="false" hidden>
+        <span aria-hidden="true">☰</span> Menú
+      </button>
+      <div class="cuenta-app" data-con-sesion hidden>
+        <span class="avatar-cuenta" data-iniciales-sesion aria-hidden="true"></span>
+        <span class="datos-cuenta"><strong data-usuario-sesion></strong><small data-rol-sesion></small></span>
+        <button class="cerrar-sesion" type="button" data-cerrar-sesion>Cerrar sesión</button>
+      </div>
+      <nav id="menu-principal" class="navegacion-principal" data-menu-navegacion data-contenedor-menu aria-label="Menú principal" hidden>
+        <a class="nav-enlace" href="admin.html" data-roles="admin" hidden>Administración</a>
+        <a class="nav-enlace" href="usuario-muni.html" data-roles="admin muni" hidden>Centro de gestión</a>
+        <a class="nav-enlace" href="reportes-muni.html" data-roles="admin muni" hidden aria-current="page">Reportes</a>
+        <a class="nav-enlace" href="app-movil.html" data-roles="admin" hidden>Reportar</a>
+      </nav>
     </header>
     <div class="distribucion">
-      <aside class="barra-lateral" aria-label="Secciones">
-        <div class="seccion">COMUNA DEMO</div>
-        <a class="boton" href="usuario-muni.html">Centro de gestión</a>
-        <a class="boton" href="reportes-muni.html" aria-current="page">Reportes</a>
-        <small class="referencia">Seguridad municipal</small>
-      </aside>
-      <main>
+      <main class="panel-municipal">
         <div class="seccion">SEGURIDAD MUNICIPAL / REPORTES</div>
         <div class="titulo">
-          <div><h1>Reportes ciudadanos</h1><span class="secundario">Revisa evidencia, gestiona los casos y registra su seguimiento.</span></div>
-          <a class="boton" href="usuario-muni.html">Centro de gestión</a>
+          <div><h1>Reportes ciudadanos</h1><p class="secundario">Consulta los antecedentes y registra el seguimiento del caso.</p></div>
+          <div class="acciones-cabecera">
+            <a class="boton" href="#informes-periodo">Informes por período</a>
+            <button id="actualizar-reportes" type="button" data-solo-servidor>Actualizar bandeja</button>
+          </div>
         </div>
-        <div class="filtros">
-          <label for="buscar-reporte">Buscar<input id="buscar-reporte" type="search" placeholder="Folio, tipo o lugar"></label>
-          <label for="filtro-tipo">Tipo<select id="filtro-tipo"></select></label>
+        <section id="aviso-novedades" class="aviso-novedades" aria-label="Nuevos reportes" hidden>
+          <div><p id="texto-novedades" class="titulo-novedades" role="status" aria-live="polite" aria-atomic="true"></p><p id="estado-novedades" class="detalle-novedades"></p></div>
+          <button id="mostrar-novedades" type="button">Actualizar bandeja</button>
+          <a id="acceso-novedades" class="boton" href="login.html" hidden>Iniciar sesión</a>
+        </section>
+        <div class="resumen-cabecera">
+          <h2>Estado de la bandeja</h2>
+          <p id="resumen-alcance" class="secundario" role="status">Cargando reportes…</p>
+        </div>
+        <div class="contadores-estado" role="group" aria-label="Filtrar reportes por estado">
+          <button class="contador-estado" type="button" data-filtrar-estado="Nuevo" aria-pressed="false" aria-controls="lista-reportes">
+            <span>Nuevos</span><strong data-contador-estado="Nuevo">—</strong><small>Por revisar</small>
+          </button>
+          <button class="contador-estado" type="button" data-filtrar-estado="Abierto" aria-pressed="false" aria-controls="lista-reportes">
+            <span>Abiertos</span><strong data-contador-estado="Abierto">—</strong><small>Gestión iniciada</small>
+          </button>
+          <button class="contador-estado" type="button" data-filtrar-estado="En curso" aria-pressed="false" aria-controls="lista-reportes">
+            <span>En curso</span><strong data-contador-estado="En curso">—</strong><small>En seguimiento</small>
+          </button>
+          <button class="contador-estado" type="button" data-filtrar-estado="No concluido" aria-pressed="false" aria-controls="lista-reportes">
+            <span>No concluidos</span><strong data-contador-estado="No concluido">—</strong><small>Sin conclusión</small>
+          </button>
+        </div>
+        <div class="filtros filtros-municipales">
+          <label class="filtro-busqueda" for="buscar-reporte">Buscar reporte<input id="buscar-reporte" type="search" placeholder="Folio, tipo o lugar"></label>
+          <label for="filtro-tipo">Tipo de incidencia<select id="filtro-tipo"></select></label>
           <label for="filtro-estado">Estado<select id="filtro-estado"></select></label>
+          <label for="filtro-sector">Sector<select id="filtro-sector" disabled><option value="">Todos</option></select></label>
+          <label for="orden-reportes">Orden<select id="orden-reportes">
+            <option value="">Más recientes primero</option>
+            <option value="nuevos-antiguos">Casos nuevos más antiguos primero</option>
+          </select></label>
+          <button id="limpiar-filtros" type="button">Limpiar filtros</button>
         </div>
-        <div class="dos-columnas">
-          <section class="panel" aria-label="Bandeja de reportes">
-            <h2>Reportes recibidos · <span id="cantidad-reportes">3</span></h2>
-            <div id="lista-reportes"></div>
-            <p id="lista-vacia" class="sin-resultados" role="status" hidden>No hay reportes que coincidan con los filtros.</p>
+        <div class="bandeja-detalle">
+          <section class="panel bandeja-casos" aria-label="Bandeja de reportes">
+            <div class="encabezado-bandeja">
+              <h2>Reportes recibidos <span id="cantidad-reportes" class="cantidad-casos">—</span></h2>
+              <p id="estado-bandeja" class="secundario" role="status" aria-live="polite">Cargando reportes…</p>
+            </div>
+            <div id="lista-reportes" aria-busy="false"></div>
+            <p id="lista-vacia" class="sin-resultados" role="status" hidden>No hay reportes que coincidan con estos filtros.</p>
+            <button id="cargar-mas-reportes" class="ancho-completo" type="button" data-solo-servidor hidden>Cargar más reportes</button>
           </section>
-          <section class="panel" aria-label="Detalle del reporte">
-            <div id="detalle-vacio" hidden><h2>Sin reportes</h2><p class="secundario">Ajusta los filtros para encontrar otros casos.</p></div>
-            <div id="detalle-reporte">
-              <small data-folio></small>
-              <h2 class="detalle-titulo" data-tipo>Detalle del reporte</h2>
-              <span class="etiqueta advertencia" data-prioridad></span>
-              <p data-lugar></p>
-              <p class="secundario" data-descripcion></p>
+          <section class="panel caso-seleccionado" aria-label="Detalle del reporte">
+            <div id="detalle-vacio" class="detalle-sin-seleccion" hidden>
+              <h2>Sin reportes para mostrar</h2>
+              <p class="secundario">Ajusta los filtros para encontrar otros casos.</p>
+            </div>
+            <div id="detalle-reporte" aria-busy="false" hidden>
+              <small class="folio-caso" data-folio></small>
+              <h2 class="detalle-titulo" data-tipo tabindex="-1">Detalle del reporte</h2>
+              <div class="etiquetas-caso">
+                <span class="etiqueta estado-caso" data-estado></span>
+                <span class="etiqueta advertencia" data-prioridad></span>
+                <span class="etiqueta alta" data-marca-vif hidden>VIF · Atención especial</span>
+              </div>
+              <p class="lugar-caso" data-lugar></p>
+              <p class="descripcion-caso" data-descripcion></p>
+              <div class="ubicacion-caso" data-ubicacion hidden>
+                <strong>Ubicación GPS del incidente</strong>
+                <p data-coordenadas></p>
+                <small data-precision></small>
+              </div>
               <div class="evidencia" data-evidencia></div>
-              <form id="gestion-reporte">
-                <label for="estado-reporte">Estado del reporte</label>
-                <select id="estado-reporte" name="estado"></select>
-                <label for="nota-interna">Nota interna</label>
-                <textarea id="nota-interna" name="nota" rows="2" placeholder="Agregar antecedentes para el equipo"></textarea>
-                <button class="principal ancho-completo" type="submit">Guardar gestión</button>
-              </form>
-              <small class="detalle-pie">Reportador: identidad restringida · Evidencia sin verificación</small>
+              <section id="archivos-caso" class="archivos-caso" aria-labelledby="titulo-archivos" hidden>
+                <h3 id="titulo-archivos">Archivos adjuntos</h3>
+                <p class="ayuda-adjuntos">Acceso privado del equipo municipal. Abre o descarga únicamente los archivos que necesites revisar.</p>
+                <p id="sin-adjuntos" class="secundario" hidden>Este reporte no tiene archivos adjuntos.</p>
+                <ul id="lista-adjuntos" class="lista-adjuntos"></ul>
+              </section>
+              <section class="gestion-caso" aria-labelledby="titulo-gestion">
+                <h3 id="titulo-gestion">Gestionar caso</h3>
+                <p class="ultima-nota" data-ultima-nota hidden></p>
+                <p id="estado-edicion" class="estado-edicion" role="status" aria-live="polite" hidden></p>
+                <form id="gestion-reporte">
+                  <label for="estado-reporte">Estado del reporte</label>
+                  <select id="estado-reporte" name="estado"></select>
+                  <div id="campo-motivo" class="campo-motivo" hidden>
+                    <label for="motivo-no-concluido">Motivo de «No concluido»</label>
+                    <input id="motivo-no-concluido" name="motivo" type="text" maxlength="200" placeholder="Ej. No se pudo verificar el hecho">
+                  </div>
+                  <label for="sector-reporte">Sector del caso</label>
+                  <select id="sector-reporte" name="sector" disabled><option value="">Por confirmar</option></select>
+                  <label for="nota-interna">Nueva nota interna</label>
+                  <textarea id="nota-interna" name="nota" rows="3" placeholder="Agregar antecedentes para el equipo"></textarea>
+                  <button class="principal ancho-completo" type="submit">Guardar gestión</button>
+                </form>
+                <div class="acciones-gestion-pendiente">
+                  <button id="resolver-gestion" type="button" hidden>Comprobar guardado anterior</button>
+                  <button id="descartar-gestion" type="button" hidden>Descartar intento pendiente</button>
+                </div>
+              </section>
+              <section class="notas-caso" aria-labelledby="titulo-notas">
+                <h3 id="titulo-notas">Notas internas</h3>
+                <p id="estado-notas" class="secundario" role="status"></p>
+                <ol id="lista-notas" class="lista-notas"></ol>
+              </section>
+              <section class="historial-caso" aria-labelledby="titulo-historial">
+                <h3 id="titulo-historial">Historial del caso</h3>
+                <p id="estado-historial" class="secundario" role="status" aria-live="polite"></p>
+                <ol id="lista-historial" class="lista-historial"></ol>
+                <button id="reintentar-historial" type="button" hidden>Volver a cargar el historial</button>
+              </section>
+              <small class="detalle-pie"><span data-solo-demo>Datos ficticios · Evidencia sin verificación</span><span data-solo-servidor>Reporte anónimo · Entorno de prueba</span></small>
             </div>
           </section>
         </div>
+        <section id="informes-periodo" class="panel informes-periodo" aria-labelledby="titulo-informes">
+          <h2 id="titulo-informes">Informes por período</h2>
+          <p class="secundario">Reportes por fecha de recepción en horario de Chile y por su estado actual.</p>
+          <p class="aviso" data-solo-demo>Demostración con datos ficticios.</p>
+          <form id="filtros-informe" class="filtros filtros-municipales">
+            <label for="desde-informe">Desde<input id="desde-informe" name="desde" type="date" required min="2000-01-01" max="2199-12-31"></label>
+            <label for="hasta-informe">Hasta<input id="hasta-informe" name="hasta" type="date" required min="2000-01-01" max="2199-12-31"></label>
+            <label for="agrupacion-informe">Agrupar por<select id="agrupacion-informe" name="agrupacion">
+              <option value="semana">Semana</option>
+              <option value="mes" selected>Mes</option>
+              <option value="trimestre">Trimestre</option>
+            </select></label>
+            <button type="submit" class="principal">Generar informe</button>
+            <button id="exportar-informe" type="button" disabled>Descargar CSV</button>
+          </form>
+          <p id="estado-informe" class="secundario" role="status" aria-live="polite"></p>
+          <div id="resultado-informe" class="tabla-informe" role="region" aria-label="Conteos por período" tabindex="0" hidden>
+            <table>
+              <thead><tr><th scope="col">Período incluido</th><th scope="col">Total</th><th scope="col">Nuevos</th><th scope="col">Abiertos</th><th scope="col">En curso</th><th scope="col">Cerrados</th><th scope="col">No concluidos</th></tr></thead>
+              <tbody id="filas-informe"></tbody>
+              <tfoot><tr><th scope="row">Total del rango</th><td></td><td></td><td></td><td></td><td></td><td></td></tr></tfoot>
+            </table>
+          </div>
+          <template id="fila-informe"><tr><th scope="row"></th><td></td><td></td><td></td><td></td><td></td><td></td></tr></template>
+        </section>
         <template id="plantilla-reporte">
           <button class="reporte" type="button" aria-pressed="false">
-            <span class="etiqueta" data-prioridad></span>
-            <h3 data-titulo></h3>
-            <small data-lugar></small><br><small data-tiempo></small>
+            <span class="etiquetas-caso">
+              <span class="etiqueta estado-caso" data-estado></span>
+              <span class="etiqueta" data-prioridad></span>
+              <span class="etiqueta alta" data-marca-vif hidden>VIF</span>
+            </span>
+            <strong class="reporte-titulo" data-titulo></strong>
+            <span class="reporte-lugar" data-lugar></span>
+            <time class="reporte-tiempo" data-tiempo></time>
           </button>
+        </template>
+        <template id="plantilla-historial">
+          <li class="evento-historial">
+            <strong data-accion-historial></strong>
+            <p data-cambio-historial></p>
+            <p data-motivo-historial hidden></p>
+            <div class="evento-meta"><small data-actor-historial></small><time data-fecha-historial></time></div>
+          </li>
+        </template>
+        <template id="plantilla-nota">
+          <li class="nota-interna">
+            <p data-texto-nota></p>
+            <div class="evento-meta"><small data-actor-nota></small><time data-fecha-nota></time></div>
+          </li>
         </template>
       </main>
     </div>
-    <footer class="pie">Datos ficticios · Comuna de demostración · Sin conexión a servicios de emergencia</footer>
+    <footer class="pie"><span data-solo-demo>Datos ficticios · Comuna de demostración</span><span data-solo-servidor>Entorno de prueba · Usar datos ficticios</span> · Sin conexión a servicios de emergencia</footer>
   </div>
   <div id="aviso-global" class="aviso estado-global" role="status" aria-live="polite" hidden></div>
+  <dialog id="confirmar-edicion" class="confirmacion-edicion" aria-labelledby="titulo-confirmar-edicion" aria-describedby="mensaje-confirmar-edicion">
+    <h2 id="titulo-confirmar-edicion">Hay cambios sin guardar</h2>
+    <p id="mensaje-confirmar-edicion">Puedes guardar los cambios antes de continuar o seguir editando.</p>
+    <div class="acciones">
+      <button id="cancelar-edicion" type="button" autofocus>Seguir editando</button>
+      <button id="descartar-edicion" class="descartar-edicion" type="button">Descartar cambios</button>
+      <button id="guardar-continuar-edicion" class="principal" type="button">Guardar y continuar</button>
+    </div>
+  </dialog>
+  <template id="plantilla-adjunto">
+    <li class="archivo-caso">
+      <div class="datos-archivo">
+        <strong data-nombre-adjunto></strong>
+        <small data-meta-adjunto></small>
+        <span class="estado-archivo" data-estado-adjunto></span>
+      </div>
+      <div class="acciones-archivo" data-acciones-adjunto hidden>
+        <button type="button" data-ver-adjunto>Ver</button>
+        <a class="boton-descarga" data-descargar-adjunto download>Descargar</a>
+      </div>
+    </li>
+  </template>
+  <dialog id="visor-adjunto" class="visor-adjunto" aria-labelledby="titulo-adjunto" aria-describedby="datos-adjunto">
+    <div class="cabecera-visor">
+      <div><h2 id="titulo-adjunto">Archivo adjunto</h2><p id="datos-adjunto" class="secundario"></p></div>
+      <button id="cerrar-adjunto" type="button" autofocus>Cerrar</button>
+    </div>
+    <p id="estado-adjunto" class="estado-adjunto" role="status" aria-live="polite"></p>
+    <div id="contenido-adjunto" class="contenido-adjunto" aria-busy="false"></div>
+    <div class="acciones-visor">
+      <button id="reintentar-adjunto" type="button" hidden>Volver a intentar</button>
+      <a id="descargar-adjunto" class="boton-descarga" download>Descargar archivo</a>
+    </div>
+  </dialog>
 </body>
 </html>

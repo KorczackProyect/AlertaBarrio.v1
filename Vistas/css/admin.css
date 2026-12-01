@@ -1,0 +1,64 @@
+/* Presentación de funcionarios y auditoría; los datos y acciones viven fuera del CSS. */
+.metrica-enlace { display: grid; text-decoration: none; color: var(--texto); }
+.metrica-enlace .numero { font-size: clamp(20px, 2.3vw, 28px); overflow-wrap: anywhere; }
+.metrica-enlace:hover { border-color: var(--marca); }
+.dos-columnas .fila > div { min-width: 0; }
+.dos-columnas .fila h3 { overflow-wrap: anywhere; }
+.seccion-admin { margin-top: 24px; scroll-margin-top: 20px; }
+.encabezado-admin { display: flex; align-items: flex-start; justify-content: space-between; gap: 16px; }
+.encabezado-admin h2 { margin-bottom: 6px; font-size: 21px; }
+.encabezado-admin p { margin: 0; max-width: 62ch; }
+.acciones-admin, .acciones-filtros { display: flex; flex-wrap: wrap; gap: 8px; }
+.filtros-admin { display: grid; grid-template-columns: minmax(160px, 1fr) minmax(130px, .55fr) auto auto; align-items: end; gap: 12px; margin: 22px 0 16px; }
+.filtros-admin label { display: grid; gap: 6px; margin: 0; min-width: 0; color: var(--secundario); font-size: 12px; }
+.filtros-admin input, .filtros-admin select { width: 100%; min-width: 0; color: var(--texto); font-size: 14px; min-height: 44px; }
+.filtros-auditoria { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.acciones-filtros { align-items: end; }
+.ayuda-admin { display: block; color: var(--secundario); font-size: 12px; line-height: 1.6; }
+.estado-admin { margin: 14px 0; color: var(--secundario); font-size: 13px; }
+.estado-admin.error { color: var(--error); }
+.lista-admin { list-style: none; padding: 0; margin: 0; }
+.item-funcionario { display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 18px 0; border-top: 1px solid var(--borde); }
+.datos-funcionario { min-width: 0; }
+.cabecera-funcionario { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; }
+.cabecera-funcionario h3, .item-funcionario p, .item-auditoria p { overflow-wrap: anywhere; }
+.item-funcionario p { margin: 5px 0; }
+.datos-funcionario > small { display: block; margin-top: 3px; }
+.accion-funcionario { flex: 0 0 auto; max-width: 180px; }
+.accion-funcionario button, .boton-peligro { color: var(--error); border-color: light-dark(#dcb8be, #9a6670); }
+.estado-inactivo { color: var(--secundario); background: var(--fondo); }
+.item-auditoria { padding: 18px 0; border-top: 1px solid var(--borde); }
+.cabecera-evento { display: flex; align-items: start; flex-wrap: wrap; gap: 8px 12px; justify-content: space-between; }
+.cabecera-evento strong { font-size: 14px; }
+.item-auditoria time { color: var(--secundario); display: block; margin-top: 4px; font-size: 12px; }
+.item-auditoria p { margin: 8px 0 0; }
+.detalle-evento { color: var(--secundario); font-size: 13px; }
+.admin-sesion { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.admin-sesion p { margin: 0; }
+#nuevo-funcionario { width: min(560px, calc(100% - 32px)); max-height: calc(100dvh - 32px); overflow-y: auto; }
+#nuevo-funcionario h2 { font-size: 22px; }
+#nuevo-funcionario input, #nuevo-funcionario select { width: 100%; min-width: 0; }
+.campo-clave-admin { display: flex; align-items: stretch; gap: 8px; }
+.campo-clave-admin input { flex: 1; }
+.campo-clave-admin button { flex: 0 0 auto; }
+button:disabled { cursor: default; opacity: .65; }
+@media (max-width: 760px) {
+  .encabezado-admin { flex-direction: column; }
+  .filtros-admin, .filtros-auditoria { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .filtros-admin label:first-child, .acciones-filtros { grid-column: 1 / -1; }
+  .acciones-admin { width: 100%; }
+  .acciones-admin button { flex: 1; }
+}
+@media (max-width: 430px) {
+  .seccion-admin { padding: 16px; }
+  .item-funcionario { align-items: stretch; flex-direction: column; gap: 12px; }
+  .accion-funcionario { max-width: none; }
+  .accion-funcionario button { width: 100%; }
+  .filtros-admin, .filtros-auditoria { grid-template-columns: minmax(0, 1fr); }
+  .filtros-admin input, .filtros-admin select { font-size: 16px; }
+  .cabecera-evento { flex-direction: column; }
+  .admin-sesion { flex-direction: column; align-items: stretch; }
+  .campo-clave-admin { flex-direction: column; }
+  .encabezado-admin > button, .acciones-admin button { width: 100%; }
+  #nuevo-funcionario { padding: 18px; }
+}

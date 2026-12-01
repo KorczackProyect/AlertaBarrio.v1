@@ -6,29 +6,41 @@
   <title>Iniciar sesión · AlertaBarrio</title>
   <link rel="stylesheet" href="css/estilos.css">
   <link rel="stylesheet" href="css/login.css">
+  <script src="../app-config.js" defer></script>
+  <script src="js/cliente.js" defer></script>
   <script src="../Modelos/sesionModel.js" defer></script>
   <script src="../controlador/accesoController.js" defer></script>
-  <script src="../Modelos/usuarioModel.js" defer></script>
   <script src="../controlador/loginController.js" defer></script>
 </head>
 <body>
-  <nav class="navegacion-vistas" aria-label="Navegación principal">
-    <a class="boton" href="admin.html" data-roles="admin" hidden>Admin</a>
-    <a class="boton" href="usuario-muni.html" data-roles="admin muni" hidden>Centro de gestión</a>
-    <a class="boton" href="reportes-muni.html" data-roles="admin muni" hidden>Reportes</a>
-    <a class="boton" href="app-movil.html" data-roles="admin" hidden>App móvil · Reportar</a>
-    <a class="boton" href="app-movil.html" data-publico hidden>Reportar</a>
-    <a class="boton" href="login.html" data-publico hidden>Acceso municipal</a>
-    <span class="usuario-actual" data-con-sesion hidden><span data-usuario-sesion></span> · <span data-rol-sesion></span></span>
-    <button type="button" data-cerrar-sesion data-con-sesion hidden>Cerrar sesión</button>
-  </nav>
+    <header class="cabecera cabecera-app">
+      <div class="marca-aplicacion">
+        <a class="logo" href="index.html" aria-label="Alerta Barrio, inicio">alerta<span>barrio</span></a>
+        <span class="etiqueta" data-solo-demo>Prototipo</span>
+        <span class="etiqueta" data-solo-servidor>Prueba · Yungay</span>
+      </div>
+      <button class="menu-alternar" type="button" data-alternar-menu aria-controls="menu-principal" aria-expanded="false" hidden>
+        <span aria-hidden="true">☰</span> Menú
+      </button>
+      <div class="cuenta-app" data-con-sesion hidden>
+        <span class="avatar-cuenta" data-iniciales-sesion aria-hidden="true"></span>
+        <span class="datos-cuenta"><strong data-usuario-sesion></strong><small data-rol-sesion></small></span>
+        <button class="cerrar-sesion" type="button" data-cerrar-sesion>Cerrar sesión</button>
+      </div>
+      <nav id="menu-principal" class="navegacion-principal" data-menu-navegacion data-contenedor-menu aria-label="Menú principal" hidden>
+        <a class="nav-enlace" href="admin.html" data-roles="admin" hidden>Administración</a>
+        <a class="nav-enlace" href="usuario-muni.html" data-roles="admin muni" hidden>Centro de gestión</a>
+        <a class="nav-enlace" href="reportes-muni.html" data-roles="admin muni" hidden>Reportes</a>
+        <a class="nav-enlace" href="app-movil.html" data-roles="admin" hidden>Reportar</a>
+      </nav>
+    </header>
   <main class="acceso">
     <section class="panel acceso-panel" aria-labelledby="titulo-login">
-      <div class="logo">alerta<span>barrio</span> ·</div>
-      <span class="etiqueta">Prototipo</span>
       <div class="seccion">GESTIÓN MUNICIPAL</div>
       <h1 id="titulo-login">Iniciar sesión</h1>
-      <p class="secundario">Ingresa con tu cuenta para acceder a tu espacio de trabajo.</p>
+      <p id="ayuda-login" class="secundario">Ingresa con tu cuenta para acceder a tu espacio de trabajo.</p>
+      <p class="secundario" data-solo-servidor>Usa tu cuenta personal de funcionario. No compartas la contraseña ni los códigos.</p>
+      <p id="error-login" class="error" role="alert" hidden></p>
       <form id="formulario-login">
         <label for="usuario-login">Usuario</label>
         <input id="usuario-login" name="usuario" type="text" autocomplete="username" autocapitalize="none" spellcheck="false" required>
@@ -37,9 +49,51 @@
           <input id="clave-login" name="clave" type="password" autocomplete="current-password" required>
           <button id="mostrar-clave" type="button" aria-pressed="false" aria-controls="clave-login">Mostrar</button>
         </div>
-        <p id="error-login" class="error" role="alert" hidden></p>
         <button class="principal ancho-completo" type="submit">Ingresar</button>
       </form>
+      <section id="panel-mfa" aria-labelledby="titulo-login" hidden>
+        <p class="secundario">Este paso vence a los cinco minutos. Si vence, vuelve a ingresar tu usuario y contraseña.</p>
+        <div id="configuracion-mfa" hidden>
+          <ol class="pasos-mfa">
+            <li>Abre tu aplicación autenticadora y elige agregar una cuenta con clave manual.</li>
+            <li>Usa los datos siguientes y selecciona códigos basados en tiempo.</li>
+            <li>Escribe el código de seis dígitos que aparece en tu aplicación para confirmar.</li>
+          </ol>
+          <dl class="datos-mfa">
+            <dt>Nombre de la cuenta</dt>
+            <dd id="cuenta-mfa"></dd>
+            <dt>Clave de configuración</dt>
+            <dd><code id="secreto-mfa" tabindex="0" aria-label="Clave de configuración del autenticador"></code></dd>
+          </dl>
+          <p class="secundario">Esta clave permite generar tus códigos. Guárdala únicamente en tu aplicación autenticadora y no la compartas.</p>
+          <button id="reintentar-mfa" type="button" hidden>Volver a cargar la configuración</button>
+        </div>
+        <form id="formulario-mfa">
+          <div id="campo-codigo-mfa">
+            <label for="codigo-mfa">Código de la aplicación autenticadora</label>
+            <input id="codigo-mfa" name="codigo" type="text" inputmode="numeric" pattern="[0-9]{6}" maxlength="6" autocomplete="one-time-code" required aria-describedby="ayuda-codigo-mfa">
+            <p id="ayuda-codigo-mfa" class="secundario">Ingresa los seis dígitos del código actual.</p>
+          </div>
+          <div id="campo-recuperacion" hidden>
+            <label for="codigo-recuperacion">Código de recuperación</label>
+            <input id="codigo-recuperacion" name="recuperacion" type="text" maxlength="96" autocomplete="off" autocapitalize="none" spellcheck="false">
+            <p class="secundario">Cada código de recuperación se puede usar una sola vez.</p>
+          </div>
+          <button id="verificar-mfa" class="principal ancho-completo" type="submit">Verificar y entrar</button>
+        </form>
+        <button id="usar-recuperacion" class="ancho-completo" type="button" hidden>Usar un código de recuperación</button>
+        <button id="cancelar-mfa" class="ancho-completo" type="button">Cancelar y volver al inicio de sesión</button>
+      </section>
+      <section id="codigos-recuperacion" aria-labelledby="titulo-recuperacion" hidden>
+        <h2 id="titulo-recuperacion">Guarda tus códigos de recuperación</h2>
+        <p>Úsalos si pierdes el acceso a tu aplicación autenticadora. Guarda una copia privada fuera de Alerta Barrio; cada uno sirve una sola vez.</p>
+        <label for="lista-recuperacion">Códigos de un solo uso</label>
+        <textarea id="lista-recuperacion" rows="8" readonly autocomplete="off" spellcheck="false"></textarea>
+        <button id="seleccionar-recuperacion" type="button">Seleccionar los códigos para copiarlos</button>
+        <p class="secundario">Esta lista solo se muestra ahora. Al salir o recargar, dejará de estar disponible.</p>
+        <label class="confirmacion-mfa"><input id="recuperacion-guardada" type="checkbox"> Ya guardé mis códigos en un lugar privado.</label>
+        <button id="continuar-mfa" class="principal ancho-completo" type="button" disabled>Continuar a mi espacio</button>
+      </section>
       <p class="acceso-ayuda"><a href="app-movil.html">Reportar un incidente sin iniciar sesión</a></p>
     </section>
   </main>

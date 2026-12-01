@@ -5,62 +5,107 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Administración · AlertaBarrio</title>
   <link rel="stylesheet" href="css/estilos.css">
+  <link rel="stylesheet" href="css/admin.css">
+  <script src="../app-config.js" defer></script>
+  <script src="js/cliente.js" defer></script>
   <script src="../Modelos/sesionModel.js" defer></script>
   <script src="../controlador/accesoController.js" defer></script>
   <script src="../Modelos/municipalidadModel.js" defer></script>
+  <script src="../Modelos/adminModel.js" defer></script>
   <script src="js/vista.js" defer></script>
+  <script src="js/adminVista.js" defer></script>
   <script src="../controlador/adminController.js" defer></script>
 </head>
 <body>
-  <nav class="navegacion-vistas" aria-label="Navegación principal">
-    <a class="boton" href="admin.html" data-roles="admin" hidden aria-current="page">Admin</a>
-    <a class="boton" href="usuario-muni.html" data-roles="admin muni" hidden>Centro de gestión</a>
-    <a class="boton" href="reportes-muni.html" data-roles="admin muni" hidden>Reportes</a>
-    <a class="boton" href="app-movil.html" data-roles="admin" hidden>App móvil · Reportar</a>
-    <a class="boton" href="app-movil.html" data-publico hidden>Reportar</a>
-    <a class="boton" href="login.html" data-publico hidden>Acceso municipal</a>
-    <span class="usuario-actual" data-con-sesion hidden><span data-usuario-sesion></span> · <span data-rol-sesion></span></span>
-    <button type="button" data-cerrar-sesion data-con-sesion hidden>Cerrar sesión</button>
-  </nav>
   <div class="aplicacion">
-    <header class="cabecera">
-      <div>
-        <div class="logo">alerta<span>barrio</span> ·</div>
-        <small>Información que se transforma en acción</small>
+    <header class="cabecera cabecera-app">
+      <div class="marca-aplicacion">
+        <a class="logo" href="index.html" aria-label="Alerta Barrio, inicio">alerta<span>barrio</span></a>
+        <span class="etiqueta" data-solo-demo>Prototipo</span>
+        <span class="etiqueta" data-solo-servidor>Prueba · Yungay</span>
       </div>
-      <div><span class="etiqueta">Prototipo</span> <span data-usuario-sesion></span> · Admin de plataforma</div>
+      <button class="menu-alternar" type="button" data-alternar-menu aria-controls="menu-principal" aria-expanded="false" hidden>
+        <span aria-hidden="true">☰</span> Menú
+      </button>
+      <div class="cuenta-app" data-con-sesion hidden>
+        <span class="avatar-cuenta" data-iniciales-sesion aria-hidden="true"></span>
+        <span class="datos-cuenta"><strong data-usuario-sesion></strong><small data-rol-sesion></small></span>
+        <button class="cerrar-sesion" type="button" data-cerrar-sesion>Cerrar sesión</button>
+      </div>
+      <nav id="menu-principal" class="navegacion-principal" data-menu-navegacion data-contenedor-menu aria-label="Menú principal" hidden>
+        <a class="nav-enlace" href="admin.html" data-roles="admin" hidden aria-current="page">Administración</a>
+        <a class="nav-enlace" href="usuario-muni.html" data-roles="admin muni" hidden>Centro de gestión</a>
+        <a class="nav-enlace" href="reportes-muni.html" data-roles="admin muni" hidden>Reportes</a>
+        <a class="nav-enlace" href="app-movil.html" data-roles="admin" hidden>Reportar</a>
+      </nav>
     </header>
     <div class="distribucion">
-      <aside class="barra-lateral" aria-label="Secciones">
-        <div class="seccion">PLATAFORMA</div>
-        <span class="referencia">Resumen general</span>
-        <span class="referencia">Municipalidades</span>
-        <span class="referencia">Usuarios y permisos</span>
-        <span class="referencia">Auditoría</span>
-      </aside>
       <main>
         <div class="seccion">ADMINISTRACIÓN</div>
         <div class="titulo">
-          <div><h1>Una plataforma, varias comunas.</h1><span class="secundario">Supervisa accesos, operación y calidad de los reportes.</span></div>
-          <button id="abrir-municipalidad" class="principal" type="button">+ Nueva municipalidad</button>
+          <div><h1>Accesos claros, operación protegida.</h1><span class="secundario">Administra funcionarios y revisa las acciones de la plataforma.</span></div>
+          <button id="abrir-municipalidad" class="principal" type="button" data-solo-demo>+ Nueva municipalidad</button>
         </div>
         <div class="metricas">
-          <div class="panel"><small>Municipalidades del ejemplo</small><div id="total-municipalidades" class="numero">3</div><small>Administración de la plataforma</small></div>
-          <div class="panel"><small>Reportes esta semana</small><div class="numero">148</div><small>Datos de demostración</small></div>
-          <div class="panel"><small>Por revisar</small><div class="numero">12</div><small>Posibles duplicados o abuso</small></div>
+          <div class="panel"><small>Municipalidades</small><div id="total-municipalidades" class="numero">—</div><small>Administración de la plataforma</small></div>
+          <a class="panel metrica-enlace" href="#funcionarios"><small>Equipo municipal</small><strong class="numero">Funcionarios</strong><small>Crear y desactivar accesos</small></a>
+          <a class="panel metrica-enlace" href="#auditoria"><small>Registro de acciones</small><strong class="numero">Auditoría</strong><small>Consultar actividad con trazabilidad</small></a>
         </div>
+        <div id="admin-sesion" class="aviso admin-sesion" role="alert" hidden><p>Tu sesión ya no permite realizar esta operación. Los datos del formulario se conservan, excepto la contraseña.</p><a class="boton" href="login.html">Iniciar sesión</a></div>
+        <p class="aviso" data-solo-demo>Demostración con datos ficticios en memoria. Los cambios se reinician al recargar; no se crean cuentas reales ni se envían invitaciones.</p>
         <div class="dos-columnas">
           <section class="panel">
             <h2>Municipalidades</h2>
             <div id="lista-municipalidades"></div>
           </section>
           <section class="panel">
-            <h2>Control de la plataforma</h2>
-            <div class="fila"><div><h3>Roles y permisos</h3><small>Admin · Muni</small></div><span class="etiqueta">Acceso por rol</span></div>
-            <div class="fila"><div><h3>Moderación</h3><small>Reportes pendientes de revisión</small></div><a class="boton" href="reportes-muni.html">Revisar</a></div>
-            <div class="aviso">Cada municipio accede a los reportes de su comuna. La identidad del reportador tiene acceso restringido.</div>
+            <h2>Acceso según cada responsabilidad</h2>
+            <div class="fila"><div><h3>Administración</h3><small>Consulta global y gestión de funcionarios.</small></div><span class="etiqueta">Admin</span></div>
+            <div class="fila"><div><h3>Equipo municipal</h3><small>Casos y adjuntos de su municipalidad.</small></div><span class="etiqueta">Muni</span></div>
+            <p class="aviso">Cada funcionario usa una cuenta propia y segundo factor. Desactivar una cuenta cierra sus sesiones y conserva el historial.</p>
           </section>
         </div>
+        <section id="funcionarios" class="panel seccion-admin" aria-labelledby="titulo-funcionarios">
+          <div class="encabezado-admin"><div><div class="seccion">EQUIPO Y PERMISOS</div><h2 id="titulo-funcionarios" tabindex="-1">Funcionarios</h2><p class="secundario">Una cuenta municipal por persona, asociada a su comuna.</p></div><div class="acciones-admin"><button id="actualizar-funcionarios" type="button">Actualizar</button><button id="abrir-funcionario" class="principal" type="button" disabled>+ Nuevo funcionario</button></div></div>
+          <p id="disponibilidad-funcionarios" class="ayuda-admin" role="status">Consultando municipalidades disponibles…</p>
+          <form id="filtros-funcionarios" class="filtros-admin">
+            <label for="buscar-funcionario">Buscar usuario<input id="buscar-funcionario" type="search" maxlength="64" placeholder="Nombre de usuario"></label>
+            <label for="estado-funcionarios">Estado<select id="estado-funcionarios"><option value="todos">Todos</option><option value="activos">Activos</option><option value="inactivos">Inactivos</option></select></label>
+            <button type="submit">Buscar</button><button id="limpiar-funcionarios" type="button">Limpiar</button>
+          </form>
+          <p id="estado-lista-funcionarios" class="estado-admin" role="status" aria-live="polite">Cargando funcionarios…</p>
+          <ul id="lista-funcionarios" class="lista-admin" aria-busy="true"></ul>
+          <button id="mas-funcionarios" class="ancho-completo" type="button" hidden>Cargar más funcionarios</button>
+        </section>
+        <section id="auditoria" class="panel seccion-admin" aria-labelledby="titulo-auditoria">
+          <div class="encabezado-admin"><div><div class="seccion">TRAZABILIDAD</div><h2 id="titulo-auditoria">Auditoría</h2><p class="secundario">Quién realizó una acción, cuándo y sobre qué cuenta o caso.</p></div><button id="actualizar-auditoria" type="button">Actualizar registro</button></div>
+          <form id="filtros-auditoria" class="filtros-admin filtros-auditoria">
+            <label for="evento-auditoria">Acción<select id="evento-auditoria"><option value="">Todas</option></select></label>
+            <label for="resultado-auditoria">Resultado<select id="resultado-auditoria"><option value="">Todos</option><option value="permitido">Permitido</option><option value="rechazado">Rechazado</option><option value="limitado">Limitado</option></select></label>
+            <label for="usuario-auditoria">Usuario que actuó<input id="usuario-auditoria" type="search" maxlength="64" placeholder="Usuario exacto"></label>
+            <label for="desde-auditoria">Desde<input id="desde-auditoria" type="date"></label>
+            <label for="hasta-auditoria">Hasta<input id="hasta-auditoria" type="date"></label>
+            <div class="acciones-filtros"><button type="submit">Aplicar filtros</button><button id="limpiar-auditoria" type="button">Limpiar</button></div>
+          </form>
+          <p class="ayuda-admin">Las fechas incluyen el día completo en horario de Chile. El registro es de solo lectura.</p>
+          <p id="estado-lista-auditoria" class="estado-admin" role="status" aria-live="polite">Cargando auditoría…</p>
+          <ol id="lista-auditoria" class="lista-admin lista-auditoria" aria-busy="true"></ol>
+          <button id="mas-auditoria" class="ancho-completo" type="button" hidden>Cargar más acciones</button>
+        </section>
+        <template id="plantilla-funcionario"><li class="item-funcionario"><div class="datos-funcionario"><div class="cabecera-funcionario"><h3 data-usuario></h3><span class="etiqueta" data-activo></span></div><p data-municipalidad></p><small data-segundo-factor></small><small data-fecha-alta></small></div><div class="accion-funcionario"><span class="ayuda-admin" data-accion-protegida hidden>Cuenta administradora protegida</span><button type="button" data-desactivar hidden>Desactivar</button></div></li></template>
+        <template id="plantilla-evento-admin"><li class="item-auditoria"><div class="cabecera-evento"><strong data-evento></strong><span class="etiqueta" data-resultado></span></div><time data-fecha></time><p data-actor></p><p class="detalle-evento" data-objetivo hidden></p><p class="detalle-evento" data-folio hidden></p></li></template>
+        <dialog id="nuevo-funcionario" aria-labelledby="titulo-nuevo-funcionario" aria-describedby="ayuda-nuevo-funcionario">
+          <form id="formulario-funcionario" autocomplete="off">
+            <div class="seccion">NUEVO ACCESO MUNICIPAL</div><h2 id="titulo-nuevo-funcionario">Crear funcionario</h2><p id="ayuda-nuevo-funcionario" class="secundario">La cuenta accederá a los reportes de su municipalidad. En su primer ingreso deberá vincular una aplicación autenticadora.</p>
+            <label for="nombre-funcionario">Nombre de usuario</label><input id="nombre-funcionario" name="usuario" type="text" required minlength="3" maxlength="64" pattern="[A-Za-z0-9][A-Za-z0-9._\-]{2,63}" autocomplete="off" autocapitalize="none" spellcheck="false" aria-describedby="ayuda-usuario"><small id="ayuda-usuario" class="ayuda-admin">3 a 64 caracteres: letras sin tildes, números, punto, guion o guion bajo.</small>
+            <label for="municipalidad-funcionario">Municipalidad</label><select id="municipalidad-funcionario" name="municipalidadId" required><option value="">Selecciona una municipalidad</option></select>
+            <label for="clave-funcionario">Contraseña inicial</label><div class="campo-clave-admin"><input id="clave-funcionario" name="password" type="password" required minlength="14" maxlength="256" autocomplete="new-password" aria-describedby="ayuda-clave-funcionario"><button id="ver-clave-funcionario" type="button" aria-pressed="false" aria-controls="clave-funcionario">Mostrar</button></div><small id="ayuda-clave-funcionario" class="ayuda-admin">Mínimo 14 caracteres. Compártela directamente con la persona por un canal acordado; la plataforma no envía invitaciones.</small>
+            <p id="estado-crear-funcionario" class="estado-admin" role="status" aria-live="polite" hidden></p>
+            <div class="acciones"><button id="cancelar-funcionario" type="button">Cancelar</button><button id="comprobar-funcionario" type="button" hidden>Comprobar usuario</button><button id="crear-funcionario" class="principal" type="submit">Crear funcionario</button></div>
+          </form>
+        </dialog>
+        <dialog id="desactivar-funcionario" aria-labelledby="titulo-desactivar"><h2 id="titulo-desactivar">¿Desactivar este acceso?</h2><p id="detalle-desactivar"></p><p class="secundario">Se cerrarán sus sesiones y desafíos de acceso. Sus acciones e historial permanecerán registrados.</p><p id="estado-desactivar" class="estado-admin" role="status" aria-live="polite" hidden></p><div class="acciones"><button id="cancelar-desactivar" type="button">Conservar acceso</button><button id="confirmar-desactivar" class="boton-peligro" type="button">Desactivar funcionario</button></div></dialog>
+        <dialog id="descartar-formulario-admin" aria-labelledby="titulo-descartar-admin"><h2 id="titulo-descartar-admin">¿Descartar los datos del formulario?</h2><p>Se descartará lo escrito aquí. Si ya intentaste crear la cuenta, podría existir: comprueba el nombre de usuario. Cerrar el formulario no elimina cuentas.</p><div class="acciones"><button id="seguir-formulario-admin" type="button">Seguir editando</button><button id="confirmar-descartar-admin" type="button">Descartar datos</button></div></dialog>
         <template id="plantilla-municipalidad">
           <div class="fila"><div><h3 data-nombre></h3><small data-usuarios></small></div><span class="etiqueta" data-estado></span></div>
         </template>
@@ -76,7 +121,7 @@
         </dialog>
       </main>
     </div>
-    <footer class="pie">Datos ficticios · Comuna de demostración · Sin conexión a servicios de emergencia</footer>
+    <footer class="pie"><span data-solo-demo>Datos ficticios · Comuna de demostración</span><span data-solo-servidor>Entorno de prueba · Usar datos ficticios</span> · Sin conexión a servicios de emergencia</footer>
   </div>
   <div id="aviso-global" class="aviso estado-global" role="status" aria-live="polite" hidden></div>
 </body>

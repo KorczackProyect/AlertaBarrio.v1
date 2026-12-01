@@ -1,0 +1,167 @@
+/* Bandeja municipal, seguimiento y resúmenes por estado. */
+.panel-municipal .titulo { align-items: flex-start; }
+.panel-municipal .titulo p { margin: 0; }
+.acciones-cabecera { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 8px; }
+.informes-periodo { margin-top: 24px; min-width: 0; scroll-margin-top: 16px; }
+.informes-periodo > p { margin: 0 0 12px; }
+.informes-periodo .filtros { margin: 16px 0 12px; }
+.informes-periodo .filtros label { min-width: 0; flex: 1 1 142px; }
+.informes-periodo .filtros input { min-width: 0; }
+.informes-periodo [data-error="true"] { color: var(--error); font-weight: 600; }
+.tabla-informe { max-width: 100%; overflow-x: auto; border: 1px solid var(--borde); border-radius: 10px; }
+.tabla-informe table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; font-size: 13px; }
+.tabla-informe th, .tabla-informe td { padding: 10px 12px; border-bottom: 1px solid var(--borde); text-align: right; }
+.tabla-informe th:first-child { text-align: left; min-width: 124px; }
+.tabla-informe thead, .tabla-informe tfoot { background: var(--suave); }
+.tabla-informe tfoot td, .tabla-informe tfoot th { border-bottom: 0; font-weight: 650; }
+.resumen-cabecera { margin-top: 30px; margin-bottom: 12px; }
+.resumen-cabecera h2 { margin-bottom: 4px; }
+.resumen-cabecera p { margin: 0; font-size: 12px; }
+.contadores-estado { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
+.contador-estado { display: grid; gap: 3px; text-align: left; padding: 16px 18px; min-width: 0; border-radius: 12px; }
+.contador-estado > span { font-size: 13px; font-weight: 650; }
+.contador-estado strong { font-size: 30px; line-height: 1.3; letter-spacing: -1px; }
+.contador-estado small { font-size: 11px; }
+.contador-estado:hover { border-color: var(--marca); }
+.contador-estado[aria-pressed="true"] { border-color: var(--marca); background: var(--suave); color: var(--marca); box-shadow: inset 0 0 0 1px var(--marca); }
+.contador-estado[aria-pressed="true"] small { color: var(--marca); }
+.filtros-municipales { margin: 24px 0 20px; padding: 16px; border: 1px solid var(--borde); border-radius: 12px; background: var(--panel); }
+.filtros-municipales .filtro-busqueda { flex: 1.6; }
+.filtros-municipales label { font-size: 12px; font-weight: 600; min-width: 135px; }
+.filtros-municipales input, .filtros-municipales select { min-height: 44px; font-weight: 400; }
+.filtros-municipales > button { min-height: 44px; }
+.bandeja-detalle { display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); gap: 18px; align-items: start; }
+.bandeja-casos, .caso-seleccionado { padding: 22px; }
+.encabezado-bandeja { margin-bottom: 18px; }
+.encabezado-bandeja h2 { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; margin-bottom: 5px; }
+.cantidad-casos { display: inline-grid; place-items: center; min-width: 26px; min-height: 26px; padding: 2px 7px; border-radius: 7px; background: var(--suave); color: var(--marca); font-size: 12px; }
+.encabezado-bandeja p { margin: 0; font-size: 12px; }
+.panel-municipal .reporte { padding: 16px; margin-bottom: 10px; border-radius: 11px; }
+.panel-municipal .reporte:hover { border-color: var(--marca); }
+.panel-municipal .reporte.seleccionado { box-shadow: inset 0 0 0 1px var(--marca); }
+.etiquetas-caso { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+.etiquetas-caso .etiqueta { font-size: 11px; }
+.estado-caso { border: 1px solid var(--borde); background: var(--fondo); color: var(--texto); }
+.reporte-titulo { display: block; font-size: 15px; margin: 12px 0 5px; }
+.reporte-lugar { display: block; font-size: 12px; color: var(--secundario); }
+.reporte-tiempo { display: block; font-size: 11px; margin-top: 7px; }
+.panel-municipal .reporte[data-destacado="true"] { border-inline-start: 4px solid var(--error); }
+.folio-caso { display: block; font-size: 12px; margin-bottom: 7px; }
+.caso-seleccionado .detalle-titulo { font-size: 22px; margin: 0 0 12px; overflow-wrap: anywhere; }
+.caso-seleccionado .detalle-titulo:focus-visible { outline: 3px solid #e7a749; outline-offset: 4px; }
+#detalle-reporte { scroll-margin-top: 18px; }
+.caso-seleccionado [data-destacado="true"] > .etiquetas-caso { padding-left: 10px; border-left: 3px solid var(--error); }
+.lugar-caso { font-weight: 600; margin: 18px 0 10px; }
+.descripcion-caso { margin: 0; color: var(--secundario); white-space: pre-wrap; }
+.ubicacion-caso { margin-top: 16px; padding: 14px; border: 1px solid var(--borde); border-radius: 9px; background: var(--suave); }
+.ubicacion-caso p { margin: 7px 0; overflow-wrap: anywhere; }
+.caso-seleccionado .evidencia { min-height: 80px; font-size: 12px; }
+.gestion-caso, .notas-caso, .historial-caso { margin-top: 24px; padding-top: 20px; border-top: 1px solid var(--borde); }
+.gestion-caso h3, .notas-caso h3, .historial-caso h3 { margin-bottom: 12px; }
+.gestion-caso select, .gestion-caso .campo-motivo input { width: 100%; }
+.gestion-caso textarea { min-height: 100px; }
+.ultima-nota { padding: 12px; border-radius: 8px; background: var(--suave); white-space: pre-wrap; overflow-wrap: anywhere; }
+.lista-notas { list-style: none; margin: 12px 0 0; padding: 0; }
+.nota-interna { padding: 14px; margin-top: 10px; background: var(--fondo); border: 1px solid var(--borde); border-radius: 9px; }
+.nota-interna p { margin: 0 0 10px; white-space: pre-wrap; overflow-wrap: anywhere; }
+.lista-historial { list-style: none; margin: 16px 0 0; padding-left: 7px; }
+.evento-historial { position: relative; padding: 0 0 22px 20px; border-left: 1px solid var(--borde); }
+.evento-historial:last-child { padding-bottom: 0; }
+.evento-historial::before { content: ""; position: absolute; width: 9px; height: 9px; border-radius: 50%; left: -5px; top: 6px; background: var(--marca); box-shadow: 0 0 0 4px var(--panel); }
+.evento-historial > strong { font-size: 13px; }
+.evento-historial > p { margin: 4px 0 7px; font-size: 12px; color: var(--secundario); white-space: pre-wrap; overflow-wrap: anywhere; }
+.evento-meta { display: flex; flex-wrap: wrap; gap: 3px 12px; font-size: 11px; color: var(--secundario); }
+.evento-meta small { font-size: inherit; }
+.evento-meta time { font-variant-numeric: tabular-nums; }
+.panel-municipal [data-lugar], .panel-municipal [data-actor-nota], .panel-municipal [data-actor-historial] { overflow-wrap: anywhere; }
+.detalle-sin-seleccion { padding: 20px 0; }
+.detalle-sin-seleccion p { margin-bottom: 0; }
+.resumen-territorial { margin-bottom: 0; }
+.panel-municipal button:disabled { cursor: wait; opacity: .6; }
+.estado-edicion { margin: 12px 0 16px; padding: 12px 14px; border-radius: 8px; background: var(--suave); color: var(--marca); font-size: 13px; overflow-wrap: anywhere; }
+.acciones-gestion-pendiente { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+.acciones-gestion-pendiente:has(button:not([hidden])) { margin-bottom: 8px; }
+.confirmacion-edicion { width: min(560px, calc(100% - 32px)); }
+.confirmacion-edicion h2 { font-size: 21px; line-height: 1.3; margin-bottom: 12px; }
+.confirmacion-edicion p { margin: 0; color: var(--secundario); line-height: 1.65; }
+.confirmacion-edicion .acciones { gap: 10px; }
+.confirmacion-edicion button { min-height: 44px; }
+.confirmacion-edicion .descartar-edicion { color: var(--error); }
+
+/* Avisos de llegada separados de las búsquedas y de la edición del caso. */
+.aviso-novedades { display: flex; align-items: center; flex-wrap: wrap; gap: 14px; margin: 0 0 24px; padding: 16px 18px; border: 1px solid var(--marca); border-radius: 10px; background: var(--suave); }
+.aviso-novedades > div { flex: 1 1 260px; min-width: 0; }
+.titulo-novedades { margin: 0 0 5px; color: var(--marca); font-size: 15px; font-weight: 700; }
+.detalle-novedades { margin: 0; color: var(--secundario); font-size: 12px; line-height: 1.6; overflow-wrap: anywhere; }
+.aviso-novedades button, .aviso-novedades a { min-height: 44px; }
+@media (max-width: 480px) { .aviso-novedades > button, .aviso-novedades > a { width: 100%; } }
+
+/* Adjuntos privados del caso y visor manual, sin reproducción automática. */
+.archivos-caso { margin-top: 24px; padding-top: 20px; border-top: 1px solid var(--borde); }
+.archivos-caso h3 { margin-bottom: 8px; }
+.ayuda-adjuntos { margin: 0 0 14px; color: var(--secundario); font-size: 12px; line-height: 1.6; }
+.lista-adjuntos { list-style: none; padding: 0; margin: 0; display: grid; gap: 10px; }
+.archivo-caso { padding: 14px; display: flex; flex-wrap: wrap; align-items: center; gap: 12px; border: 1px solid var(--borde); border-radius: 10px; background: var(--fondo); min-width: 0; }
+.datos-archivo { flex: 1 1 170px; min-width: 0; display: grid; gap: 5px; }
+.datos-archivo strong { font-size: 13px; overflow-wrap: anywhere; }
+.datos-archivo small { font-size: 11px; color: var(--secundario); }
+.estado-archivo { font-size: 11px; font-weight: 600; color: var(--secundario); }
+.estado-archivo[data-disponible="true"] { color: var(--marca); }
+.acciones-archivo, .acciones-visor { display: flex; flex-wrap: wrap; gap: 8px; }
+.acciones-archivo > *, .acciones-visor > *, .cabecera-visor > button { min-height: 44px; }
+.boton-descarga { display: inline-flex; align-items: center; justify-content: center; padding: 10px 14px; border: 1px solid var(--borde); border-radius: 8px; background: var(--panel); color: var(--texto); font-size: 13px; font-weight: 600; text-decoration: none; line-height: 1.3; }
+.boton-descarga:hover { border-color: var(--marca); color: var(--marca); }
+.boton-descarga:focus-visible { outline: 3px solid var(--marca); outline-offset: 3px; }
+.visor-adjunto { width: min(820px, calc(100% - 32px)); max-height: calc(100dvh - 32px); padding: 24px; overflow: auto; }
+.cabecera-visor { display: flex; align-items: flex-start; justify-content: space-between; gap: 16px; }
+.cabecera-visor > div { min-width: 0; }
+.cabecera-visor h2 { margin: 0 0 8px; font-size: 20px; overflow-wrap: anywhere; }
+.cabecera-visor p { margin: 0; font-size: 12px; }
+.cabecera-visor > button { flex-shrink: 0; }
+.estado-adjunto { margin: 18px 0; font-size: 13px; line-height: 1.6; overflow-wrap: anywhere; color: var(--secundario); }
+.estado-adjunto.error-adjunto { color: var(--error); }
+.contenido-adjunto { display: grid; place-items: center; min-width: 0; }
+.contenido-adjunto:empty { display: none; }
+.contenido-adjunto img, .contenido-adjunto video { display: block; max-width: 100%; max-height: 56dvh; object-fit: contain; border-radius: 8px; }
+.contenido-adjunto audio { display: block; width: 100%; max-width: 100%; }
+.acciones-visor { margin-top: 20px; justify-content: flex-end; }
+
+@media (max-width: 560px) {
+  .visor-adjunto { padding: 18px; }
+  .cabecera-visor { flex-wrap: wrap; gap: 12px; }
+  .cabecera-visor > div { flex: 1 1 100%; }
+  .cabecera-visor > button { margin-left: auto; }
+  .acciones-archivo { width: 100%; }
+  .acciones-archivo > *, .acciones-visor > * { flex: 1 1 auto; }
+  .confirmacion-edicion { padding: 20px; }
+  .confirmacion-edicion .acciones { flex-direction: column; align-items: stretch; }
+  .confirmacion-edicion .acciones button { width: 100%; }
+  .acciones-gestion-pendiente > button { width: 100%; }
+}
+
+@media (max-width: 900px) {
+  .bandeja-detalle { grid-template-columns: minmax(0, 1fr); }
+  .acciones-cabecera { justify-content: flex-start; }
+}
+@media (max-width: 720px) {
+  .panel-municipal .titulo { gap: 16px; }
+  .resumen-cabecera { margin-top: 24px; }
+  .contadores-estado { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+  .contador-estado { padding: 14px; }
+  .contador-estado strong { font-size: 27px; }
+  .filtros-municipales { padding: 14px; }
+  .filtros-municipales label, .filtros-municipales .filtro-busqueda { flex: 1 1 100%; min-width: 0; }
+  .filtros-municipales > button { width: 100%; }
+  .bandeja-casos, .caso-seleccionado { padding: 18px; }
+  .panel-municipal .reporte { padding: 14px; }
+}
+@media (max-width: 400px) {
+  .panel-municipal { padding: 18px 14px; }
+  .contador-estado { padding: 12px; }
+  .contador-estado > span { font-size: 12px; }
+  .contador-estado small { font-size: 10px; }
+  .bandeja-casos, .caso-seleccionado { padding: 16px; }
+  .acciones-cabecera { width: 100%; }
+  .acciones-cabecera > * { flex: 1 1 auto; }
+  .caso-seleccionado .detalle-titulo { font-size: 20px; }
+}

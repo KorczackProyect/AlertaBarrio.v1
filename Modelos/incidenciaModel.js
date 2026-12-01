@@ -9,11 +9,12 @@
     Object.freeze({ id: 'vandalismo', nombre: 'Vandalismo' }),
     Object.freeze({ id: 'vif', nombre: 'VIF — Violencia intrafamiliar' })
   ]);
-  const estados = Object.freeze(['Nuevo', 'En revisión', 'Derivado', 'Cerrado', 'No verificable']);
+  const estados = Object.freeze(['Nuevo', 'Abierto', 'En curso', 'Cerrado', 'No concluido']);
 
   app.IncidenciaModel = Object.freeze({
     tipos,
     estados,
+    estadosEditables: Object.freeze(estados.filter(estado => estado !== 'Nuevo')),
     nombre(id) {
       return tipos.find(tipo => tipo.id === id)?.nombre || id;
     },

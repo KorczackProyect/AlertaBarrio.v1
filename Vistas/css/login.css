@@ -1,13 +1,24 @@
 /* Estilos exclusivos de la pantalla de acceso. */
 .acceso { max-width: 500px; margin: 48px auto; padding: 0; }
 .acceso-panel { padding: 32px; }
-.acceso-panel > .logo { margin-bottom: 12px; }
-.acceso-panel > .etiqueta { margin-bottom: 28px; }
 .campo-clave { display: flex; align-items: stretch; gap: 8px; }
 .campo-clave input { min-width: 0; width: 100%; flex: 1; }
 .campo-clave button { flex: 0 0 auto; }
 .acceso-ayuda { margin: 24px 0 0; text-align: center; }
 #error-login { margin-bottom: 0; }
+.acceso-panel [hidden] { display: none !important; }
+#panel-mfa > button { margin-top: 10px; }
+.pasos-mfa { padding-left: 22px; line-height: 1.55; }
+.pasos-mfa li { margin-bottom: 10px; }
+.datos-mfa { margin: 18px 0; padding: 16px; border: 1px solid var(--borde, #dce4ec); border-radius: 12px; }
+.datos-mfa dt { font-size: .86rem; font-weight: 700; margin-top: 12px; }
+.datos-mfa dt:first-child { margin-top: 0; }
+.datos-mfa dd { margin: 5px 0 0; overflow-wrap: anywhere; }
+#secreto-mfa { display: block; user-select: all; font-size: 1rem; letter-spacing: .06em; line-height: 1.6; overflow-wrap: anywhere; }
+#codigo-mfa { font-size: 1.3rem; letter-spacing: .2em; }
+#lista-recuperacion { width: 100%; box-sizing: border-box; font-family: ui-monospace, monospace; font-size: .95rem; line-height: 1.6; resize: vertical; }
+.confirmacion-mfa { display: flex; align-items: flex-start; gap: 10px; margin: 20px 0; }
+.confirmacion-mfa input { flex: 0 0 auto; width: auto; margin-top: 4px; }
 @media (max-width: 400px) {
   .acceso { margin: 24px auto; }
   .acceso-panel { padding: 22px; }
