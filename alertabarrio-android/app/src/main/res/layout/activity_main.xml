@@ -35,6 +35,12 @@
                 android:textColor="@color/marca"
                 android:textSize="12sp" />
         </LinearLayout>
+        <Button
+            android:id="@+id/cambiar_conexion"
+            style="@style/BotonSecundario"
+            android:layout_marginTop="14dp"
+            android:text="@string/cambiar_conexion"
+            android:visibility="gone" />
         <TextView
             style="@style/TextoAyuda"
             android:layout_marginTop="20dp"

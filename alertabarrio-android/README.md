@@ -24,6 +24,12 @@ Sustituye el dominio de ejemplo por la dirección HTTPS real de Alerta Barrio, a
 
 El servidor debe ofrecer los endpoints anónimos de reportes del proyecto `alertabarrio-mvc`. Una dirección `127.0.0.1` del computador no equivale al computador desde el teléfono. La demo de GitHub Pages no es el servidor de reportes.
 
+## Piloto con dirección temporal
+
+Usa el control de `../piloto-alertabarrio` para generar la edición reutilizable. El control pasa a `compilar.ps1` la dirección inicial y la clave pública del piloto. Solo esta edición muestra **Cambiar conexión**. En ella, el usuario puede escribir el código o pegar la dirección HTTPS de la sesión y pulsar **Conectar**.
+
+Se verifica la firma de un reto aleatorio vinculado al origen HTTPS al cambiar de dirección y antes de cada envío. La app conserva el último código verificado y vincula los pendientes cifrados a la identidad del piloto. Admite recuperar un pendiente de la versión anterior si su dirección coincide con la inicial de esta actualización. Cambiar la conexión no confirma ni reenvía reportes.
+
 ## Estructura
 
 ```text

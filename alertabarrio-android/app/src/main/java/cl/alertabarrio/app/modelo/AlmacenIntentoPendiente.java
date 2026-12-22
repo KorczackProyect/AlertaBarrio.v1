@@ -26,8 +26,13 @@ public final class AlmacenIntentoPendiente {
     private final SharedPreferences preferencias;
     private final String ambito;
     private final String huellaAmbito;
+    private final String ambitoAnterior;
 
     public AlmacenIntentoPendiente(Context contexto, String ambito) {
+        this(contexto, ambito, null);
+    }
+
+    public AlmacenIntentoPendiente(Context contexto, String ambito, String ambitoAnterior) {
         if (contexto == null || ambito == null || ambito.trim().isEmpty() || ambito.length() > 2048) {
             throw new IllegalArgumentException("No se pudo preparar el almacenamiento del envío.");
         }
@@ -36,6 +41,7 @@ public final class AlmacenIntentoPendiente {
         }
         this.preferencias = contexto.getApplicationContext().getSharedPreferences("envio_pendiente_v1", Context.MODE_PRIVATE);
         this.ambito = ambito;
+        this.ambitoAnterior = ambitoAnterior;
         this.huellaAmbito = huella(ambito);
     }
 
@@ -64,10 +70,15 @@ public final class AlmacenIntentoPendiente {
     public synchronized IntentoEnvio cargar() throws PendienteException {
         try {
             if (!preferencias.contains(DATOS)) return null;
-            if (!huellaAmbito.equals(preferencias.getString(AMBITO, ""))) {
+            String guardado = preferencias.getString(AMBITO, "");
+            String origen = ambito;
+            // Solo se admite el APK anterior con la dirección original incluida en la actualización.
+            if (ambitoAnterior != null && huella(ambitoAnterior).equals(guardado)) {
+                origen = ambitoAnterior;
+            } else if (!huellaAmbito.equals(guardado)) {
                 throw new PendienteException("La conexión de la aplicación cambió. El envío anterior no se reenvió; su copia local se conserva hasta que decidas descartarla.");
             }
-            byte[] texto = CifradoPendiente.descifrar(preferencias.getString(DATOS, ""), llave(false), ambito);
+            byte[] texto = CifradoPendiente.descifrar(preferencias.getString(DATOS, ""), llave(false), origen);
             return restaurar(new String(texto, StandardCharsets.UTF_8));
         } catch (PendienteException error) { throw error; }
         catch (Exception error) {

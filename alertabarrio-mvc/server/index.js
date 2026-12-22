@@ -4,6 +4,8 @@ const { createPool } = require('./db');
 const { createApp } = require('./app');
 const { fromEnvironment } = require('./reportes-limite');
 const { validateRuntimeEnvironment, assertRuntimeRole } = require('./entorno-seguro');
+const { readFileSync } = require('node:fs');
+const { createPilotProof } = require('./piloto-conexion');
 
 async function start() {
   const production = process.env.NODE_ENV === 'production';
@@ -13,6 +15,9 @@ async function start() {
     throw new Error('Falta una MFA_ENCRYPTION_KEY válida. Ejecuta npm run mfa:key antes de iniciar.');
   }
   const publicOrigin = process.env.PUBLIC_ORIGIN || undefined;
+  const pilotProof = process.env.PILOT_SIGNING_KEY_PATH
+    ? createPilotProof(publicOrigin, readFileSync(process.env.PILOT_SIGNING_KEY_PATH))
+    : undefined;
   if (production && !publicOrigin?.startsWith('https://')) {
     throw new Error('En producción se requiere PUBLIC_ORIGIN con HTTPS.');
   }
@@ -35,7 +40,7 @@ async function start() {
     }
     await assertRuntimeRole(pool, process.env.DB_RUNTIME_ROLE || 'alertabarrio_runtime');
     const app = createApp(pool, {
-      pilotCode, secureCookies: production || publicOrigin?.startsWith('https://'), publicOrigin, reportLimit, mfaKey, trustedLocalProxy
+      pilotCode, pilotProof, secureCookies: production || publicOrigin?.startsWith('https://'), publicOrigin, reportLimit, mfaKey, trustedLocalProxy
     });
     server = await new Promise((resolve, reject) => {
       const listener = app.listen(port, host, () => resolve(listener));

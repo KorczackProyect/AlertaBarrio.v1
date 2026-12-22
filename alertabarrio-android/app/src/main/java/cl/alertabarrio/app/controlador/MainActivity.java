@@ -37,6 +37,7 @@ import java.util.concurrent.Executors;
 import java.util.concurrent.atomic.AtomicLong;
 import cl.alertabarrio.app.R;
 import cl.alertabarrio.app.modelo.ApiCliente;
+import cl.alertabarrio.app.modelo.ConexionPiloto;
 import cl.alertabarrio.app.modelo.Reporte;
 import cl.alertabarrio.app.modelo.ResultadoEnvio;
 import cl.alertabarrio.app.modelo.UbicacionGps;
@@ -64,6 +65,8 @@ public final class MainActivity extends Activity {
     private TextView titulo, progreso, error;
     private Button continuar, volver;
     private ApiCliente api;
+    private ConexionPiloto piloto;
+    private AlertDialog dialogoConexion;
     private AlmacenIntentoPendiente almacen;
     private AlmacenAdjuntos archivos;
     private final List<Adjunto> adjuntos = new ArrayList<>();
@@ -93,10 +96,27 @@ public final class MainActivity extends Activity {
         TextView modo = findViewById(R.id.etiqueta_modo);
         modo.setText(demo ? "DEMOSTRACIÓN" : "ENTORNO DE PRUEBA");
         archivos = new AlmacenAdjuntos(this);
-        try { api = new ApiCliente(getString(R.string.api_base_url), demo, archivos); }
+        String base = getString(R.string.api_base_url);
+        String clave = getString(R.string.clave_piloto);
+        String ambito = (demo ? "demo:" : "servidor:") + base;
+        try {
+            if (clave.isEmpty()) {
+                api = new ApiCliente(base, demo, archivos);
+            } else {
+                String guardado = getSharedPreferences("piloto", MODE_PRIVATE).getString(clave, base);
+                try { piloto = new ConexionPiloto(guardado, clave); }
+                catch (IllegalArgumentException invalida) { piloto = new ConexionPiloto(base, clave); }
+                api = new ApiCliente(piloto, archivos);
+                modo.setText("PILOTO");
+                Button cambiar = findViewById(R.id.cambiar_conexion);
+                cambiar.setVisibility(View.VISIBLE);
+                cambiar.setOnClickListener(v -> cambiarConexion());
+            }
+        }
         catch (IllegalArgumentException configuracion) { api = null; }
         sensor = new UbicacionActual(this);
-        almacen = new AlmacenIntentoPendiente(this, (demo ? "demo:" : "servidor:") + getString(R.string.api_base_url));
+        almacen = clave.isEmpty() ? new AlmacenIntentoPendiente(this, ambito)
+                : new AlmacenIntentoPendiente(this, "piloto:" + clave, ambito);
         ocupado = true;
         continuar.setOnClickListener(v -> continuar());
         volver.setOnClickListener(v -> retroceder());
@@ -107,6 +127,56 @@ public final class MainActivity extends Activity {
     }
 
     private boolean activa() { return !destruido && generacion == generaciones.get() && !isFinishing() && !isDestroyed(); }
+
+    private void cambiarConexion() {
+        if (!activa() || piloto == null || dialogoConexion != null) return;
+        if (ocupado || buscandoUbicacion) {
+            Toast.makeText(this, "Espera a que termine la operación.", Toast.LENGTH_SHORT).show();
+            return;
+        }
+        View vista = getLayoutInflater().inflate(R.layout.conexion_piloto, null);
+        TextView ayuda = vista.findViewById(R.id.ayuda_conexion);
+        TextView estado = vista.findViewById(R.id.estado_conexion);
+        EditText campo = vista.findViewById(R.id.codigo_piloto);
+        ayuda.setText(getString(R.string.ayuda_conexion, piloto.codigo()));
+        AlertDialog dialogo = new AlertDialog.Builder(this).setTitle(R.string.cambiar_conexion)
+                .setView(vista).setNegativeButton("Cancelar", null).setPositiveButton("Conectar", null).create();
+        dialogoConexion = dialogo;
+        dialogo.setOnDismissListener(d -> dialogoConexion = null);
+        dialogo.show();
+        Button conectar = dialogo.getButton(AlertDialog.BUTTON_POSITIVE);
+        conectar.setOnClickListener(v -> {
+            String clave = getString(R.string.clave_piloto);
+            final ConexionPiloto nueva;
+            estado.setVisibility(View.VISIBLE);
+            try { nueva = new ConexionPiloto(campo.getText().toString(), clave); }
+            catch (IllegalArgumentException invalida) { estado.setText(invalida.getMessage()); return; }
+            campo.setEnabled(false);
+            conectar.setEnabled(false);
+            estado.setText("Verificando la conexión con tu piloto…");
+            trabajo.execute(() -> {
+                boolean verificada;
+                try { nueva.comprobar(); verificada = true; }
+                catch (java.io.IOException | RuntimeException fallo) { verificada = false; }
+                final boolean aceptar = verificada;
+                runOnUiThread(() -> {
+                    if (!activa() || !dialogo.isShowing()) return;
+                    if (!aceptar) {
+                        estado.setText(R.string.fallo_conexion);
+                        conectar.setEnabled(true);
+                        campo.setEnabled(true);
+                        return;
+                    }
+                    piloto = nueva;
+                    api = new ApiCliente(piloto, archivos);
+                    getSharedPreferences("piloto", MODE_PRIVATE).edit().putString(clave, piloto.codigo()).apply();
+                    dialogo.dismiss();
+                    if (intento != null && paso == 3) avisar("Piloto conectado. Puedes reintentar el envío pendiente.");
+                    Toast.makeText(this, "Piloto conectado", Toast.LENGTH_SHORT).show();
+                });
+            });
+        });
+    }
 
     /** Carga y decide la limpieza dentro de la cola, después de cualquier envío anterior. */
     private void recuperarPendiente() {
@@ -687,6 +757,7 @@ public final class MainActivity extends Activity {
 
     @Override protected void onDestroy() {
         destruido = true;
+        if (dialogoConexion != null) dialogoConexion.dismiss();
         detenerUbicacion();
         if (intento == null && !conservarCopias && !ocupado) {
             final List<Adjunto> copias = new ArrayList<>(adjuntos);

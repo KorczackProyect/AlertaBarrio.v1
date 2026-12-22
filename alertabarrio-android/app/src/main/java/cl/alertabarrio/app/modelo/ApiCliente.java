@@ -25,6 +25,7 @@ public final class ApiCliente {
     private static final int ESPERA_MS = 15000;
     private static final int MAX_RESPUESTA = 64 * 1024;
     private final URL destino;
+    private final ConexionPiloto piloto;
     private final boolean demo;
     private final FuenteAdjuntos fuenteAdjuntos;
     private static final Map<String, DemoEnvio> DEMOSTRACIONES = new LinkedHashMap<String, DemoEnvio>() {
@@ -44,6 +45,15 @@ public final class ApiCliente {
     }
 
     public ApiCliente(String apiBase, boolean demo, FuenteAdjuntos fuenteAdjuntos) {
+        this(apiBase, demo, fuenteAdjuntos, null);
+    }
+
+    public ApiCliente(ConexionPiloto piloto, FuenteAdjuntos fuenteAdjuntos) {
+        this(piloto.origen(), false, fuenteAdjuntos, piloto);
+    }
+
+    private ApiCliente(String apiBase, boolean demo, FuenteAdjuntos fuenteAdjuntos, ConexionPiloto piloto) {
+        this.piloto = piloto;
         this.demo = demo;
         this.destino = demo ? null : crearDestino(apiBase);
         this.fuenteAdjuntos = fuenteAdjuntos;
@@ -107,6 +117,12 @@ public final class ApiCliente {
 
         int total = reporte.getAdjuntos().size();
         progreso.actualizar(EtapaEnvio.ENVIANDO_REPORTE, 0, total);
+        if (piloto != null) {
+            try { piloto.comprobar(); }
+            catch (IOException fallo) {
+                throw new ApiException("No se pudo verificar el piloto. Revisa Internet y usa «Cambiar conexión» si cambió el código. Tu envío sigue pendiente.", true, 0, 0);
+            }
+        }
         ResultadoEnvio recibo = registrar(intento);
         for (int i = 0; i < total; i++) {
             Adjunto adjunto = reporte.getAdjuntos().get(i);

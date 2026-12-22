@@ -2,6 +2,10 @@
 <resources>
     <string name="app_name">Alerta Barrio</string>
     <string name="modo_prueba">Demostración</string>
+    <string name="cambiar_conexion">Cambiar conexión</string>
+    <string name="codigo_piloto">Código o enlace del piloto</string>
+    <string name="ayuda_conexion">Código actual\n%1$s\n\nPega el nuevo enlace o escribe el código que muestra el PC. La app lo recordará después de verificarlo.</string>
+    <string name="fallo_conexion">No se pudo verificar el piloto. Revisa el código, Internet y que el piloto esté encendido. Se mantiene la conexión anterior.</string>
     <string name="reporte_anonimo">REPORTE CIUDADANO · SIN CUENTA</string>
     <string name="aviso_prueba">Prueba: no atiende emergencias ni notifica a la municipalidad.</string>
     <string name="progreso_inicial">Paso 1 de 4</string>

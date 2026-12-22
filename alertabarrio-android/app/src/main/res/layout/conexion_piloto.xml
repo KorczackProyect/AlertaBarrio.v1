@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    style="@style/PanelPaso"
+    android:paddingHorizontal="24dp"
+    android:paddingTop="14dp">
+    <TextView
+        android:id="@+id/ayuda_conexion"
+        style="@style/TextoBase"
+        android:layout_marginBottom="16dp" />
+    <EditText
+        android:id="@+id/codigo_piloto"
+        style="@style/CampoTexto"
+        android:hint="@string/codigo_piloto"
+        android:inputType="textUri|textNoSuggestions"
+        android:singleLine="true" />
+    <TextView
+        android:id="@+id/estado_conexion"
+        style="@style/TextoAyuda"
+        android:accessibilityLiveRegion="polite"
+        android:layout_marginTop="10dp"
+        android:visibility="gone" />
+</LinearLayout>

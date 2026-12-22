@@ -1,0 +1,11 @@
+/.local/
+/herramientas/
+/AlertaBarrio-piloto.apk
+/AlertaBarrio-piloto.apk.sha256
+*.pem
+*.key
+*.keystore
+*.jks
+*.apk
+*.apk.sha256
+Acceso-municipal.txt

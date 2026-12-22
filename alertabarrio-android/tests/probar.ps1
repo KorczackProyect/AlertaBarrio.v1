@@ -1,7 +1,9 @@
 [CmdletBinding()]
 param(
     [string]$AndroidSdk = '',
-    [string]$Jdk = ''
+    [string]$Jdk = '',
+    [string]$UrlPiloto = '',
+    [string]$ClavePublicaPiloto = ''
 )
 $ErrorActionPreference = 'Stop'
 if (-not $AndroidSdk) {
@@ -33,4 +35,8 @@ foreach ($suite in @('ModelosTest', 'cl.alertabarrio.app.modelo.CifradoPendiente
     & $java -ea -classpath ($output + ';' + $androidJar) $suite
     if ($LASTEXITCODE -ne 0) { throw "Falló la prueba: $suite" }
 }
-Write-Output 'Las cuatro suites JVM pasaron. El sensor GPS, el selector de archivos y AndroidKeyStore requieren comprobación en Android.'
+if ([bool]$UrlPiloto -ne [bool]$ClavePublicaPiloto) { throw 'Indica dirección y clave pública juntas para la prueba en línea.' }
+$piloto = if ($UrlPiloto) { @($UrlPiloto, $ClavePublicaPiloto) } else { @() }
+& $java -ea -classpath ($output + ';' + $androidJar) cl.alertabarrio.app.modelo.ConexionPilotoTest @piloto
+if ($LASTEXITCODE -ne 0) { throw 'Falló la prueba de conexión del piloto.' }
+Write-Output 'Las cinco suites JVM pasaron. La interfaz, el GPS, el selector de archivos y AndroidKeyStore requieren comprobación en Android.'

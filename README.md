@@ -6,6 +6,9 @@ Alerta Barrio permite enviar reportes ciudadanos anónimos desde Android y gesti
 | --- | --- |
 | [Web MVC](alertabarrio-mvc/) | Vistas HTML y CSS, modelos, controladores, servidor Express y migraciones PostgreSQL. |
 | [Android](alertabarrio-android/) | Formulario anónimo en Java con ubicación y archivos opcionales, confirmación y copia de folio. |
+| [Piloto para Windows](piloto-alertabarrio/LEEME.md) | Control de encendido y apagado, conexión HTTPS temporal y [guía rápida](piloto-alertabarrio/GUIA-RAPIDA.txt). |
+
+En Android **0.4.0-prueba**, el botón **Cambiar conexión** permite reutilizar la instalación al reiniciar el piloto. Introduce el código de la sesión o pega el enlace que muestra el control del PC. El teléfono verifica la identidad del servidor antes de enviar el reporte.
 
 Para probar el flujo web con datos ficticios, abre la [demostración de GitHub Pages](https://korczackproyect.github.io/AlertaBarrio.v1/). Sus cuentas públicas son `admin1` / `demo-admin` y `testmuni` / `demo-muni`.
 

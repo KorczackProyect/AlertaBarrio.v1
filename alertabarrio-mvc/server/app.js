@@ -14,7 +14,7 @@ const portal = usuario => vista(usuario?.rol === 'admin' ? 'admin' : usuario?.ro
 
 function createApp(pool, {
   pilotCode = 'yungay', secureCookies = false, publicOrigin = undefined, reportLimit, mfaKey,
-  audit = createAudit(pool), trustedLocalProxy = false,
+  audit = createAudit(pool), trustedLocalProxy = false, pilotProof,
   logError = error => console.error('Error interno de Alerta Barrio:', error.code || error.name)
 } = {}) {
   const app = express();
@@ -33,6 +33,7 @@ function createApp(pool, {
     next();
   });
   app.use('/api', (req, res, next) => { res.set('Cache-Control', 'no-store'); next(); });
+  if (pilotProof) app.get('/api/piloto/conexion', pilotProof);
   const parseJson = express.json({ limit: '16kb' });
   // PUT se reserva para binarios: ni un Content-Type malicioso debe hacer que
   // el parser lea el cuerpo antes de comprobar la capacidad y el slot.

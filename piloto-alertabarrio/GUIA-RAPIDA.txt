@@ -1,0 +1,77 @@
+ALERTA BARRIO  |  Guía rápida del piloto en Windows
+===================================================
+
+Abre Control-piloto.cmd con doble clic y pulsa una letra.
+Vuelve a abrirlo cada vez que quieras elegir otra opción.
+
+  E   Encender todo           V   Ver el enlace y el código actuales
+  A   Apagar todo             S   Salir del menú y dejar todo como está
+
+1. ENCENDER EN EL PC
+
+   Conéctate a Internet. En el Explorador de archivos, abre esta carpeta
+
+   piloto-alertabarrio (dentro de la carpeta del repositorio)
+
+   Haz doble clic en Control-piloto.cmd y pulsa E. El control inicia la
+   base de datos, el servidor web y el enlace HTTPS de Cloudflare.
+   Espera hasta leer «Piloto activo». Si ya estaba activo, E conserva
+   la sesión.
+
+   Copia el enlace de «Bandeja municipal» para el navegador del PC y
+   el «Código para el teléfono» para la app. Si cierras la ventana,
+   abre el control y pulsa V para recuperarlos.
+
+2. ABRIR LA BANDEJA MUNICIPAL
+
+   Pega el enlace de «Bandeja municipal» en el navegador. Usa el enlace
+   de esta sesión, ya que cambia al volver a encender el piloto.
+
+   Ingresa con muni.piloto. La contraseña está en el archivo privado
+   .local\Acceso-municipal.txt, dentro de la carpeta del piloto.
+   La primera vez vincula la app autenticadora siguiendo la pantalla.
+   Cuando se solicite, ingresa el código temporal de esa app.
+
+   El archivo también contiene el acceso de admin.piloto. Guárdalo
+   en privado. Los participantes que reportan no necesitan una cuenta.
+
+3. CONECTAR EL ANDROID
+
+   Una sola vez, instala AlertaBarrio-piloto.apk desde esta carpeta.
+   Si ya ves «Cambiar conexión» en la app, puedes saltarte la instalación.
+   Si tienes la versión anterior de este PC, elige «Actualizar».
+
+   Al iniciar una sesión nueva, abre Alerta Barrio en cada teléfono.
+   Toca «Cambiar conexión», pega el código del PC con los guiones o el
+   enlace completo de la bandeja y toca «Conectar».
+   Espera «Piloto conectado». Puedes usar Wi-Fi o datos móviles.
+
+   El código del piloto conecta el teléfono. El de la app autenticadora
+   sirve para entrar a la web municipal. Son distintos.
+
+4. COMPROBAR QUE LLEGAN LOS REPORTES
+
+   Usa solo datos y archivos ficticios. Envía un reporte desde Android,
+   anota el folio y búscalo en la bandeja municipal. Actualiza la bandeja
+   si hace falta. Si hay un envío pendiente, reintenta ese mismo envío
+   o pulsa «Completar adjuntos» antes de crear uno nuevo.
+
+5. APAGAR AL TERMINAR
+
+   Abre Control-piloto.cmd, pulsa A y espera «Piloto apagado».
+   El enlace deja de funcionar. Los casos recibidos quedan en este PC.
+
+   Mientras dure la prueba puedes cerrar Codex y la ventana del control.
+   Mantén el PC encendido, sin suspender, con Internet y con la sesión
+   de Windows abierta. Para volver a probar, empieza en el paso 1.
+
+SI ALGO FALLA
+
+   • Si el teléfono no conecta, pulsa V en el control y revisa el código
+     vigente y la conexión a Internet de ambos equipos.
+   • Si aparece «Piloto apagado», vuelve a abrir el control y pulsa E.
+   • Si aparece «iniciado parcialmente», pulsa A en el control, espera
+     el apagado y luego vuelve a abrirlo y pulsa E. Usa el nuevo código.
+   • Si sigue fallando, anota el mensaje de error. Conserva la carpeta
+     .local en privado. Contiene las credenciales, los datos y la
+     identidad del piloto.

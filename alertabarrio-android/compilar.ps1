@@ -2,7 +2,9 @@
 param(
     [string]$ApiBaseUrl = '',
     [string]$AndroidSdk = '',
-    [string]$Jdk = ''
+    [string]$Jdk = '',
+    [string]$SalidaApk = '',
+    [string]$ClavePublicaPiloto = ''
 )
 
 $ErrorActionPreference = 'Stop'
@@ -10,6 +12,11 @@ $projectRoot = [IO.Path]::GetFullPath($PSScriptRoot).TrimEnd('\')
 $buildRoot = [IO.Path]::GetFullPath((Join-Path $projectRoot 'app\build'))
 if (-not $buildRoot.StartsWith($projectRoot + '\app\', [StringComparison]::OrdinalIgnoreCase)) {
     throw 'La carpeta de compilación está fuera del proyecto.'
+}
+$apk = Join-Path $buildRoot 'outputs\apk\debug\AlertaBarrio-prueba.apk'
+if ($SalidaApk) {
+    $apk = $ExecutionContext.SessionState.Path.GetUnresolvedProviderPathFromPSPath($SalidaApk)
+    if ([IO.Path]::GetExtension($apk) -ne '.apk') { throw 'SalidaApk debe indicar un archivo .apk.' }
 }
 
 if (-not $AndroidSdk) {
@@ -54,6 +61,11 @@ if ($ApiBaseUrl) {
     }
 }
 
+if ($ClavePublicaPiloto -and ($api -cnotmatch '^https://[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?\.trycloudflare\.com/api$' -or
+        $ClavePublicaPiloto -cnotmatch '^[A-Za-z0-9+/]{122}==$')) {
+    throw 'La edición del piloto requiere una dirección temporal y una clave pública P-256.'
+}
+
 function Invoke-Checked([string]$Executable, [string[]]$ToolArguments) {
     & $Executable @ToolArguments
     if ($LASTEXITCODE -ne 0) { throw "Una herramienta de compilación terminó con código ${LASTEXITCODE}: $([IO.Path]::GetFileName($Executable))." }
@@ -72,7 +84,7 @@ try {
     $javaGenerado = Join-Path $stage 'java'
     $resGenerados = Join-Path $stage 'res\values'
     $dex = Join-Path $stage 'dex'
-    $output = Join-Path $buildRoot 'outputs\apk\debug'
+    $output = Split-Path -Parent $apk
     foreach ($directory in @($classes, $javaGenerado, $resGenerados, $dex, $output)) {
         New-Item -ItemType Directory -Path $directory -Force | Out-Null
     }
@@ -80,6 +92,7 @@ try {
     $demo = if ($api) { 'false' } else { 'true' }
     $escapedApi = [Security.SecurityElement]::Escape($api)
     $configXml = "<?xml version=`"1.0`" encoding=`"utf-8`"?><resources><bool name=`"modo_demo`">$demo</bool><string name=`"api_base_url`" translatable=`"false`" formatted=`"false`">$escapedApi</string></resources>"
+    $configXml = $configXml.Replace('</resources>', ('<string name="clave_piloto" translatable="false" formatted="false">' + $ClavePublicaPiloto + '</string></resources>'))
     [IO.File]::WriteAllText((Join-Path $resGenerados 'config.xml'), $configXml, $utf8)
 
     $compiledRes = Join-Path $stage 'resources.zip'
@@ -120,7 +133,6 @@ try {
             '-storepass', 'androiddebug', '-keypass', 'androiddebug', '-keyalg', 'RSA', '-keysize', '2048', '-validity', '10000',
             '-dname', 'CN=Alerta Barrio Demo,O=Alerta Barrio,C=CL', '-noprompt')
     }
-    $apk = Join-Path $output 'AlertaBarrio-prueba.apk'
     Invoke-Checked $tools.apksigner @('sign', '--ks', $key, '--ks-key-alias', 'androiddebugkey', '--ks-pass', 'pass:androiddebug',
         '--key-pass', 'pass:androiddebug', '--min-sdk-version', '26', '--v1-signing-enabled', 'false',
         '--v2-signing-enabled', 'true', '--v3-signing-enabled', 'true', '--v4-signing-enabled', 'false', '--out', $apk, $alignedApk)
@@ -128,7 +140,7 @@ try {
     Invoke-Checked $tools.zipalign @('-c', '-p', '4', $apk)
     Invoke-Checked $tools.aapt2 @('dump', 'badging', $apk)
     $hash = (Get-FileHash -LiteralPath $apk -Algorithm SHA256).Hash.ToLowerInvariant()
-    [IO.File]::WriteAllText(($apk + '.sha256'), $hash + '  AlertaBarrio-prueba.apk' + [Environment]::NewLine, $utf8)
+    [IO.File]::WriteAllText(($apk + '.sha256'), $hash + '  ' + (Split-Path -Leaf $apk) + [Environment]::NewLine, $utf8)
     Write-Output "APK generado: $apk"
     Write-Output $(if ($api) { 'Modo servidor HTTPS configurado.' } else { 'Modo demostración: no envía reportes a una municipalidad.' })
     $success = $true
